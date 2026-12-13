@@ -103,7 +103,8 @@ static void CatalogList(CatalogView& view,bool upgrades) {
     }
     ImGui::TextDisabled("%d resultados | %d códigos locais (%d ativos)",static_cast<int>(view.matches.size()),static_cast<int>(fullCatalog.size()),catalogActive);
     float height=std::max(100.0f,ImGui::GetContentRegionAvail().y-160);
-    if(ImGui::BeginTable("fullitems",3,ImGuiTableFlags_ScrollY|ImGuiTableFlags_RowBg|ImGuiTableFlags_BordersInnerH,ImVec2(0,height))) {
+    if(ImGui::BeginTable("fullitems",4,ImGuiTableFlags_ScrollY|ImGuiTableFlags_RowBg|ImGuiTableFlags_BordersInnerH,ImVec2(0,height))) {
+        ImGui::TableSetupColumn("##icon",ImGuiTableColumnFlags_WidthFixed,38);
         ImGui::TableSetupColumn("Nome",ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableSetupColumn("Código",ImGuiTableColumnFlags_WidthFixed,105);
         ImGui::TableSetupColumn("Categoria",ImGuiTableColumnFlags_WidthFixed,145);
@@ -112,7 +113,8 @@ static void CatalogList(CatalogView& view,bool upgrades) {
         while(clipper.Step()) for(int row=clipper.DisplayStart;row<clipper.DisplayEnd;row++) {
             int index=view.matches[row]; const auto& item=fullCatalog[index];
             ImGui::PushID(index); ImGui::TableNextRow(); ImGui::TableNextColumn();
-            if(ImGui::Selectable(item.name.c_str(),view.selected==index,ImGuiSelectableFlags_SpanAllColumns)) view.selected=index;
+            ItemIcon(item.code.c_str()); ImGui::TableNextColumn();
+            if(ImGui::Selectable(item.name.c_str(),view.selected==index,ImGuiSelectableFlags_SpanAllColumns,ImVec2(0,32))) view.selected=index;
             if(ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s\n%s",item.english.c_str(),item.active?"Ativo na base":"Criação bloqueada; consulte o detalhe do item",item.note.c_str());
             ImGui::TableNextColumn(); ImGui::TextUnformatted(item.code.c_str());
             ImGui::TableNextColumn(); ImGui::TextUnformatted(item.category.c_str()); ImGui::PopID();
@@ -121,8 +123,10 @@ static void CatalogList(CatalogView& view,bool upgrades) {
     }
     if(view.selected>=0) {
         const auto& item=fullCatalog[view.selected];
+        ItemIcon(item.code.c_str(),56); ImGui::SameLine(); ImGui::BeginGroup();
         ImGui::TextWrapped("%s — %s | nível %d",item.name.c_str(),item.english.c_str(),item.level);
         if(!item.note.empty()) ImGui::TextWrapped("%s",item.note.c_str());
+        ImGui::EndGroup();
         if(!item.active) ImGui::TextWrapped("Criação bloqueada: item inativo, código duplicado ou ativação não declarada na base.");
         ImGui::BeginDisabled(!item.active);
         if(ImGui::Button("Criar item na mochila",ImVec2(-1,34))) Queue("%* "+item.code+" "+std::to_string(quantity));
@@ -138,8 +142,10 @@ static void Upgrades() {
 static void AccessoryButton(int index,const char* part) {
     const auto& item=rf_builds::kAccessories[index];
     ImGui::PushID(index);
+    ItemIcon(item.code,48); ImGui::SameLine(); ImGui::BeginGroup();
     ImGui::TextWrapped("2x %s: %s",part,item.name);
     ImGui::TextWrapped("Código: %s | Por peça: %s",item.code,item.effects);
+    ImGui::EndGroup();
     if(ImGui::Button((std::string("Gerar 2 ")+part).c_str(),ImVec2(-1,32))) Queue("%* "+std::string(item.code)+" 2");
     ImGui::PopID();
 }
@@ -150,7 +156,8 @@ static void ClassGearList(int group,int characterClass,int armorSet=-1) {
         ImGui::SetNextItemWidth(120); ImGui::InputInt("Quantidade de munição",&ammoQuantity);
         ammoQuantity=std::clamp(ammoQuantity,1,99);
     }
-    if(ImGui::BeginTable("gear",3,ImGuiTableFlags_RowBg|ImGuiTableFlags_BordersInnerH|ImGuiTableFlags_SizingStretchProp)) {
+    if(ImGui::BeginTable("gear",4,ImGuiTableFlags_RowBg|ImGuiTableFlags_BordersInnerH|ImGuiTableFlags_SizingStretchProp)) {
+        ImGui::TableSetupColumn("##icon",ImGuiTableColumnFlags_WidthFixed,38);
         ImGui::TableSetupColumn("Equipamento",ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableSetupColumn("Código / nível",ImGuiTableColumnFlags_WidthFixed,120);
         ImGui::TableSetupColumn("Obter",ImGuiTableColumnFlags_WidthFixed,100);
@@ -159,6 +166,7 @@ static void ClassGearList(int group,int characterClass,int armorSet=-1) {
             const auto& item=rf_accretia::kGear[i];
             if(!(item.classMask&(1<<characterClass)) || item.group!=group || (group==0 && item.armorSet!=armorSet)) continue;
             ImGui::PushID(i); ImGui::TableNextRow(); ImGui::TableNextColumn();
+            ItemIcon(item.code); ImGui::TableNextColumn();
             ImGui::TextWrapped("%s",item.label);
             if(ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s\n%s",item.name,item.english,item.note);
             ImGui::TableNextColumn(); ImGui::Text("%s\nNível %d",item.code,item.level);

@@ -94,4 +94,11 @@ URL=
 }
 New-Item -ItemType Directory -Path (Join-Path $serverRoot 'logs') -Force | Out-Null
 & (Join-Path $PSScriptRoot 'Gerenciar-Painel-GM.ps1')
+$iconTool=Join-Path $PSScriptRoot 'gm-painel\tools\preparar_icones.py'
+if((Test-Path -LiteralPath $iconTool) -and (Get-Command python -ErrorAction SilentlyContinue)) {
+    & python $iconTool '--client' $clientRoot '--server' $serverRoot
+    if($LASTEXITCODE -ne 0){Write-Warning 'Imagens nao preparadas. O painel funciona com simbolos; tente Preparar-Icones.cmd depois.'}
+} else {
+    Write-Host 'Icones reais sao opcionais: instale Python 3.9+ e use Preparar-Icones.cmd. Sem isso, o painel usa simbolos.'
+}
 Write-Host 'Preparacao concluida. Depois da configuracao inicial, use Jogar-RF.cmd. Delete abre o painel GM.'

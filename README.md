@@ -26,6 +26,9 @@ uma DLL pronta para uso. O cliente do jogo e o pacote do emulador são externos.
 - Atalhos para cura, imortalidade, golpe mortal, upgrades, nível, dinheiro e QG.
 - Confirmação para ações que alteram nível, saldo, missão ou localização.
 - **Delete** para abrir/fechar; a janela permanece visível após os comandos.
+- Visual ampliado, contraste reforçado e ícones reais nos itens, upgrades e builds.
+- Miniaturas de Dagnu, Dagan, Dagon e Blink renderizadas dos modelos locais;
+  os demais monstros usam símbolos de categoria claramente identificados.
 
 O catálogo representa os códigos encontrados nas tabelas de itens desta base,
 não todas as versões de RF. Há 27 códigos duplicados/ambíguos: permanecem
@@ -77,6 +80,11 @@ cd RFOffline
 Na primeira vez, o servidor cria/usa seus dados locais; uma clonagem não traz
 contas, senhas ou personagens de outra instalação. Não existe senha GM fixa neste projeto.
 O preparo não altera o antivírus, não abre portas no roteador e não concede GM automaticamente.
+
+Com Python 3.9+ disponível, o preparo também gera o pacote local de ícones usando
+o `rfassets.exe` da distribuição. Sem Python ou se a extração falhar, o painel
+continua funcionando com símbolos de categoria; use `Preparar-Icones.cmd` depois.
+O preparo das imagens pode levar alguns minutos na primeira execução.
 
 ### Usar um pacote do servidor já baixado
 
@@ -328,6 +336,73 @@ O painel usa `cliente-nativo/d3d9.dll`. Outros mods gráficos que utilizem esse
 mesmo arquivo podem entrar em conflito. O instalador preserva uma DLL anterior
 em `backups/` quando ela difere da DLL atual do painel.
 
+### Ícones e visual
+
+Os ícones são mostrados nas tabelas de Itens e Upgrades, nas recomendações de
+equipamento/joias das três raças e na lista de monstros. Passe o mouse sobre
+uma imagem para ampliá-la. A janela se ajusta ao espaço disponível e mantém
+texto/código junto das imagens; a informação não depende apenas de cor.
+
+Nesta instalação, **52.187 códigos** têm imagem mapeada. Códigos diferentes
+podem compartilhar o mesmo desenho. Sem imagem correspondente, aparece um
+símbolo de categoria e o tooltip identifica a ausência de imagem real.
+
+O script `gm-painel/tools/preparar_icones.py` reutiliza o extrator oficial,
+cruza tabela e `m_nIconIDX` da base de conteúdo e cria `cliente-nativo/gm-assets/`.
+Não altera SQLite, arquivos EDF nem sprites originais. A proposta de procurar
+assinaturas `DDS ` no SPR não se aplica ao arquivo local: ele contém blocos DXT
+com cabeçalhos próprios. Os PNGs são decodificados no painel pelo Windows WIC,
+sem acrescentar uma dependência de D3DX para as imagens.
+
+```powershell
+.\Preparar-Icones.cmd
+# Para reutilizar uma extração existente e incluir miniaturas já renderizadas:
+python .\gm-painel\tools\preparar_icones.py --pack downloads/icons-probe --monsters downloads/monster-icons-investigation
+```
+
+As imagens ficam exclusivamente no cliente. Não são enviadas ao GitHub.
+O extrator pode detectar o EDF cifrado deste cliente comunitário como versão
+posterior: os índices usados pelo mod vêm da base do servidor e foram conferidos
+por amostragem visual. Clientes e sprites personalizados podem apresentar
+diferenças; o nome/código do catálogo continua sendo a referência para o comando.
+
+#### Miniaturas reais de monstros
+
+Foram renderizados **Dagnu, Dagan, Dagon e Blink**, com transparência, usando os
+modelos, esqueletos e texturas locais. A associação desses quatro modelos foi
+conferida por nome. Não foi criado um conversor universal de Resource.edf nem
+se presume uma miniatura real para os outros 1.298 códigos.
+
+Para reproduzir os renders, use Blender 5.3 e uma cópia do importador
+[cbb-rf-online-addon](https://github.com/Cardboard-box-a/cbb-rf-online-addon)
+(MIT, revisão usada: `02dfdc4f62fac8f266cf4c0ff85c57172b48bcbf`). O script importa
+somente os módulos necessários em um processo isolado, sobre cópias dos assets.
+Não instala o addon nas preferências do Blender nem edita os hardlinks do cliente.
+
+```powershell
+python .\gm-painel\tools\preparar_miniaturas_monstros.py --addon 'C:\Ferramentas\cbb-rf-online-addon' --blender 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe' --out downloads/monster-icons-investigation
+python .\gm-painel\tools\preparar_icones.py --monsters downloads/monster-icons-investigation
+```
+
+As texturas PNG são carregadas sob demanda, com cache limitado a 64 MiB,
+evicção de entradas antigas e liberação antes do Reset e ao encerrar o dispositivo.
+Não se descartam texturas já referenciadas pelo desenho do frame atual.
+
+Com o pacote de imagens presente em `gm-painel/build/gm-assets/`, o teste
+automático de texturas pode ser executado com `gm-painel/build.ps1 -TestarTexturas`.
+Ele usa uma superfície DirectX oculta, carrega um ícone e o retrato de Dagnu,
+testa cache e imagem ausente, faz três resets e compara os pixels recarregados.
+Não inicia servidor, jogo, conta ou comandos GM.
+
+#### Voltar ao visual anterior
+
+Antes desta alteração foi salvo um backup privado em `backups/antes-icones-*/`,
+com o código anterior em ZIP, a DLL, o catálogo, a configuração visual e hashes.
+Feche o RF e execute **Restaurar-Visual-Anterior.cmd** para restaurar os arquivos
+do cliente do backup mais recente. O script verifica os hashes e não restaura
+bancos, contas ou personagens. A pasta de imagens pode permanecer: a DLL antiga
+simplesmente não a utiliza. Para voltar ao mod novo, use `Ativar-Painel-GM.cmd`.
+
 ## Pastas e atalhos
 
 ```text
@@ -426,6 +501,12 @@ O executável original do jogo não é modificado pelo instalador do painel.
   limites e bloqueios revisados. O build integrado inicializou no host DirectX.
   Nenhum monstro foi invocado; o uso desses novos equipamentos e invocações no
   RF real ainda precisa de teste. Nenhum banco de jogadores foi acessado pelos geradores.
+- Ícones/visual: tema e ícones foram observados no host DirectX. O teste automático
+  passou com PNG real de item e retrato de Dagnu, cache, imagem ausente, três
+  resets e leitura de pixels idênticos após recarregar, além da liberação final.
+  O restaurador também passou em ambiente isolado e rejeitou backup adulterado.
+  O fluxo de preparação continua passando. A revisão visual foi instalada;
+  a confirmação desta revisão dentro do RF real ainda está pendente.
 - O preparo é testado de forma isolada, com pacote oficial e arquivos mínimos
   de cliente fictício. Esse teste não inicia servidor nem jogo e não prova jogabilidade.
 - Em 13/12/2026, o teste isolado passou no Windows PowerShell: recusou cliente

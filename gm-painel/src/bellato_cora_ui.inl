@@ -10,7 +10,8 @@ static void OtherGearList(const rf_other::Profile& profile,int group,int armorSe
         ImGui::SetNextItemWidth(120); ImGui::InputInt("Quantidade de munição",&ammunition);
         ammunition=std::clamp(ammunition,1,99);
     }
-    if(ImGui::BeginTable("otherGear",3,ImGuiTableFlags_RowBg|ImGuiTableFlags_BordersInnerH)) {
+    if(ImGui::BeginTable("otherGear",4,ImGuiTableFlags_RowBg|ImGuiTableFlags_BordersInnerH)) {
+        ImGui::TableSetupColumn("##icon",ImGuiTableColumnFlags_WidthFixed,38);
         ImGui::TableSetupColumn("Equipamento",ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableSetupColumn("Código / nível",ImGuiTableColumnFlags_WidthFixed,120);
         ImGui::TableSetupColumn("Obter",ImGuiTableColumnFlags_WidthFixed,100);
@@ -21,6 +22,7 @@ static void OtherGearList(const rf_other::Profile& profile,int group,int armorSe
             if(item.race!=profile.race || item.group!=group) continue;
             if(group==0 ? item.armorSet!=armorSet : !(item.roles&profile.roleMask)) continue;
             ImGui::PushID(index); ImGui::TableNextRow(); ImGui::TableNextColumn();
+            ItemIcon(item.code); ImGui::TableNextColumn();
             ImGui::TextWrapped("%s",item.label);
             if(ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s\n%s",item.name,item.english,item.note);
             ImGui::TableNextColumn(); ImGui::Text("%s\nNível %d",item.code,item.level);
@@ -39,8 +41,10 @@ static void OtherJewels(int race,int build) {
     static_assert(sizeof(rf_other::kJewels)/sizeof(rf_other::kJewels[0])==16,"Expected eight jewels per race");
     for(int part=0;part<2;part++) {
         const auto& item=rf_other::kJewels[(race-1)*8+pairs[build][part]];
-        ImGui::PushID(part); ImGui::TextWrapped("2x %s",item.name);
+        ImGui::PushID(part); ItemIcon(item.code,48); ImGui::SameLine(); ImGui::BeginGroup();
+        ImGui::TextWrapped("2x %s",item.name);
         ImGui::TextWrapped("%s | Por peça: %s",item.code,item.effects);
+        ImGui::EndGroup();
         if(ImGui::Button(part?"Gerar 2 anéis":"Gerar 2 amuletos",ImVec2(-1,32)))
             Queue("%* "+std::string(item.code)+" 2");
         ImGui::PopID(); ImGui::Spacing();

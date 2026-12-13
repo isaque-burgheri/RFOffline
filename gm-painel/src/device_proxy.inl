@@ -38,6 +38,7 @@ public:
                 if(!pending.empty()) CancelSend();
                 if(IsWindow(gameWindow) && reinterpret_cast<WNDPROC>(GetWindowLongPtrW(gameWindow,GWLP_WNDPROC))==WindowProc)
                     SetWindowLongPtrW(gameWindow,GWLP_WNDPROC,reinterpret_cast<LONG_PTR>(gameProc));
+                ShutdownIcons();
                 ready=false; ImGui_ImplDX9_Shutdown(); ImGui_ImplWin32_Shutdown(); ImGui::DestroyContext();
                 gameDevice=nullptr;
             }
@@ -49,7 +50,7 @@ public:
         BeforePresent(); HRESULT hr=real_->Present(a,b,w,r); AfterPresent(); return hr;
     }
     HRESULT STDMETHODCALLTYPE Reset(D3DPRESENT_PARAMETERS* pp) noexcept override {
-        if(ready) ImGui_ImplDX9_InvalidateDeviceObjects();
+        if(ready) {ReleaseIconTextures();ImGui_ImplDX9_InvalidateDeviceObjects();}
         HRESULT hr=real_->Reset(pp);
         if(ready && SUCCEEDED(hr)) ImGui_ImplDX9_CreateDeviceObjects();
         rendered_=false; Log(SUCCEEDED(hr)?"Reset DirectX OK.":"Reset DirectX pendente."); return hr;

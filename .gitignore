@@ -6,6 +6,9 @@
 !/Preparar-RF.ps1
 !/Preparar-RF.cmd
 !/Exportar-Projeto.ps1
+!/Preparar-Icones.cmd
+!/Restaurar-Visual-Anterior.ps1
+!/Restaurar-Visual-Anterior.cmd
 !/Jogar-RF.ps1
 !/Jogar-RF.cmd
 !/Iniciar-RF.ps1
@@ -20,6 +23,10 @@
 !/tests/Testar-Preparacao.ps1
 /gm-painel/*
 !/gm-painel/src/
+!/gm-painel/tools/
+/gm-painel/tools/*
+!/gm-painel/tools/preparar_icones.py
+!/gm-painel/tools/preparar_miniaturas_monstros.py
 !/gm-painel/build.ps1
 !/gm-painel/tests/
 /gm-painel/tests/*
@@ -27,6 +34,7 @@
 !/gm-painel/tests/wrapper_compile.cpp
 !/gm-painel/tests/gerar_wrapper.py
 !/gm-painel/tests/device_methods.json
+!/gm-painel/tests/teste_texturas.cpp
 !/gm-painel/catalogo/
 /gm-painel/catalogo/*
 !/gm-painel/catalogo/catalogo_itens.h

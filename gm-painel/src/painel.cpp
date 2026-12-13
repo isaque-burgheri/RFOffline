@@ -13,6 +13,8 @@
 #include <sstream>
 #include <cstdlib>
 #include <cwctype>
+#include <unordered_map>
+#include <wincodec.h>
 #include "imgui.h"
 #include "backends/imgui_impl_win32.h"
 #include "backends/imgui_impl_dx9.h"
@@ -47,6 +49,7 @@ static void Log(const char* s) {
     FILE* f = fopen("gm-painel.log", "ab");
     if (f) { SYSTEMTIME t; GetLocalTime(&t); fprintf(f,"%02u:%02u:%02u %s\r\n",t.wHour,t.wMinute,t.wSecond,s); fclose(f); }
 }
+#include "icones.inl"
 static bool Patch(void** table, size_t slot, void* replacement, void** original) {
     if (table[slot] == replacement) return true;
     DWORD old;
@@ -299,13 +302,16 @@ static void Draw() {
         ImGui::TextUnformatted("GM  [Delete]");
         ImGui::End(); return;
     }
-    ImGui::SetNextWindowSize(ImVec2(760,690),ImGuiCond_FirstUseEver);
-    ImGui::SetNextWindowPos(ImVec2(160,115),ImGuiCond_FirstUseEver);
-    ImGui::SetNextWindowSizeConstraints(ImVec2(630,540),ImVec2(1400,1000));
+    ImVec2 screen=ImGui::GetIO().DisplaySize;
+    ImGui::SetNextWindowSize(ImVec2(std::min(1100.0f,screen.x-32),std::min(820.0f,screen.y-48)),ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(ImVec2(screen.x*.5f,screen.y*.5f),ImGuiCond_FirstUseEver,ImVec2(.5f,.5f));
+    ImGui::SetNextWindowSizeConstraints(ImVec2(std::min(700.0f,screen.x-24),std::min(520.0f,screen.y-48)),ImVec2(screen.x-24,screen.y-48));
     const bool sending=!pending.empty();
-    if(ImGui::Begin("RF Offline | Painel GM  [Delete]",&opened,ImGuiWindowFlags_NoCollapse | (sending?ImGuiWindowFlags_NoInputs:0))) {
+    if(ImGui::Begin("RF OFFLINE  /  ARSENAL GM###RFOfflinePanel",&opened,ImGuiWindowFlags_NoCollapse | (sending?ImGuiWindowFlags_NoInputs:0))) {
         ImGui::BeginDisabled(sending);
-        ImGui::TextDisabled("Conta GM necessária • comandos enviados pelo chat local");
+        ImGui::TextColored(ImVec4(.86f,.75f,.47f,1),"CENTRAL DO GAME MASTER");
+        ImGui::SameLine(); ImGui::TextDisabled("   Delete abre / fecha  |  Conta GM necessária");
+        ImGui::Separator();
         ImGui::BeginChild("tabsbody",ImVec2(0,-55));
         if(ImGui::BeginTabBar("tabs")) {
             if(ImGui::BeginTabItem("Atalhos")) { Shortcuts(); ImGui::EndTabItem(); }
@@ -342,13 +348,24 @@ static void Initialize(IDirect3DDevice9* device) {
     io.ConfigWindowsMoveFromTitleBarOnly=true;
     io.Fonts->AddFontFromFileTTF("C:\\Windows\\Fonts\\segoeui.ttf",18.0f);
     ImGui::StyleColorsDark(); auto& style=ImGui::GetStyle();
-    style.WindowRounding=8; style.FrameRounding=5; style.GrabRounding=4;
+    style.WindowRounding=10; style.FrameRounding=5; style.GrabRounding=4;
+    style.ScrollbarSize=16; style.TabRounding=5; style.WindowBorderSize=1;
     style.WindowPadding=ImVec2(18,16); style.FramePadding=ImVec2(10,6);
-    style.ItemSpacing=ImVec2(10,8);
-    style.Colors[ImGuiCol_WindowBg]=ImVec4(.035f,.045f,.065f,.98f);
-    style.Colors[ImGuiCol_Button]=ImVec4(.15f,.24f,.34f,1);
-    style.Colors[ImGuiCol_ButtonHovered]=ImVec4(.23f,.37f,.51f,1);
-    style.Colors[ImGuiCol_Header]=ImVec4(.17f,.32f,.46f,1);
+    style.ItemSpacing=ImVec2(10,9); style.CellPadding=ImVec2(8,6);
+    style.Colors[ImGuiCol_WindowBg]=ImVec4(.045f,.06f,.08f,.99f);
+    style.Colors[ImGuiCol_ChildBg]=ImVec4(.055f,.075f,.10f,1);
+    style.Colors[ImGuiCol_TitleBgActive]=ImVec4(.09f,.135f,.18f,1);
+    style.Colors[ImGuiCol_Border]=ImVec4(.27f,.32f,.37f,.85f);
+    style.Colors[ImGuiCol_FrameBg]=ImVec4(.10f,.14f,.185f,1);
+    style.Colors[ImGuiCol_Button]=ImVec4(.13f,.23f,.29f,1);
+    style.Colors[ImGuiCol_ButtonHovered]=ImVec4(.22f,.36f,.42f,1);
+    style.Colors[ImGuiCol_ButtonActive]=ImVec4(.29f,.43f,.47f,1);
+    style.Colors[ImGuiCol_Header]=ImVec4(.15f,.25f,.30f,1);
+    style.Colors[ImGuiCol_HeaderHovered]=ImVec4(.22f,.34f,.40f,1);
+    style.Colors[ImGuiCol_TabSelected]=ImVec4(.25f,.29f,.28f,1);
+    style.Colors[ImGuiCol_TabSelectedOverline]=ImVec4(.85f,.71f,.42f,1);
+    style.Colors[ImGuiCol_Text]=ImVec4(.91f,.93f,.95f,1);
+    style.Colors[ImGuiCol_TextDisabled]=ImVec4(.61f,.67f,.72f,1);
     ImGui_ImplWin32_Init(gameWindow); ImGui_ImplDX9_Init(device);
     SetLastError(0);
     gameProc=reinterpret_cast<WNDPROC>(SetWindowLongPtrW(gameWindow,GWLP_WNDPROC,reinterpret_cast<LONG_PTR>(WindowProc)));
@@ -366,6 +383,7 @@ static void RenderPanel(IDirect3DDevice9* device,bool inScene=false) {
         bool foreground=GetForegroundWindow()==gameWindow;
         if(!foreground) { opened=false; confirmation.clear(); }
         SendPending();
+        BeginIconFrame();
         ImGui_ImplDX9_NewFrame(); ImGui_ImplWin32_NewFrame();
         ImGui::GetIO().MouseDrawCursor=opened;
         ImGui::NewFrame(); Draw(); ImGui::EndFrame();

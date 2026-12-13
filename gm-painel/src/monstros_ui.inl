@@ -26,7 +26,8 @@ static void Monsters() {
     }
     ImGui::TextDisabled("%d resultados",static_cast<int>(matches.size()));
     float height=std::max(100.0f,ImGui::GetContentRegionAvail().y-205);
-    if(ImGui::BeginTable("monsterCatalog",3,ImGuiTableFlags_ScrollY|ImGuiTableFlags_RowBg|ImGuiTableFlags_BordersInnerH,ImVec2(0,height))) {
+    if(ImGui::BeginTable("monsterCatalog",4,ImGuiTableFlags_ScrollY|ImGuiTableFlags_RowBg|ImGuiTableFlags_BordersInnerH,ImVec2(0,height))) {
+        ImGui::TableSetupColumn("##portrait",ImGuiTableColumnFlags_WidthFixed,38);
         ImGui::TableSetupColumn("Monstro",ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableSetupColumn("Código",ImGuiTableColumnFlags_WidthFixed,85);
         ImGui::TableSetupColumn("Tipo / nível",ImGuiTableColumnFlags_WidthFixed,135);
@@ -35,7 +36,8 @@ static void Monsters() {
         while(clipper.Step()) for(int row=clipper.DisplayStart;row<clipper.DisplayEnd;row++) {
             int index=matches[row]; const auto& m=rf_monsters::kMonsters[index];
             ImGui::PushID(index); ImGui::TableNextRow(); ImGui::TableNextColumn();
-            if(ImGui::Selectable(m.name,selected==index,ImGuiSelectableFlags_SpanAllColumns)) selected=index;
+            MonsterIcon(m.code,m.boss); ImGui::TableNextColumn();
+            if(ImGui::Selectable(m.name,selected==index,ImGuiSelectableFlags_SpanAllColumns,ImVec2(0,32))) selected=index;
             if(ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s",m.english,m.note);
             ImGui::TableNextColumn(); ImGui::TextUnformatted(m.code);
             ImGui::TableNextColumn(); ImGui::Text("%s / %d",m.category,m.level);
@@ -45,8 +47,10 @@ static void Monsters() {
     }
     if(selected>=0) {
         const auto& m=rf_monsters::kMonsters[selected];
+        MonsterIcon(m.code,m.boss,64); ImGui::SameLine(); ImGui::BeginGroup();
         ImGui::TextWrapped("%s | %s | nível %d | HP base %.0f",m.english,m.code,m.level,m.hp);
         ImGui::TextWrapped("%s",m.note);
+        ImGui::EndGroup();
         if(m.boss) { count=1; ImGui::TextUnformatted("Quantidade: 1 (Boss)"); }
         else { ImGui::SetNextItemWidth(110); ImGui::InputInt("Quantidade",&count); count=std::clamp(count,1,10); }
         ImGui::BeginDisabled(m.blocked);
