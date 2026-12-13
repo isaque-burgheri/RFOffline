@@ -19,7 +19,7 @@
 #include "../catalogo/catalogo_itens.h"
 #include "../catalogo/itens_inativos.h"
 #include "../catalogo/recomendacoes_accretia.h"
-#include "../catalogo/equipamentos_striker.h"
+#include "../catalogo/equipamentos_accretia.h"
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
 static HMODULE systemD3D;

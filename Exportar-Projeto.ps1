@@ -15,6 +15,8 @@ $files = @('.gitignore','.gitattributes','README.md','Preparar-RF.ps1','Preparar
     'gm-painel\catalogo\recomendacoes_accretia.h','gm-painel\catalogo\recomendacoes_verificadas.json',
     'gm-painel\catalogo\gerar_equipamentos_striker.py','gm-painel\catalogo\equipamentos_striker.h',
     'gm-painel\catalogo\equipamentos_striker_verificados.json',
+    'gm-painel\catalogo\gerar_equipamentos_accretia.py','gm-painel\catalogo\equipamentos_accretia.h',
+    'gm-painel\catalogo\equipamentos_accretia_verificados.json',
     'tests\Testar-Preparacao.ps1')
 foreach ($folder in @('gm-painel\src','gm-painel\vendor\imgui-1.93.1')) {
     $files += Get-ChildItem -LiteralPath (Join-Path $root $folder) -File -Recurse |

@@ -143,7 +143,7 @@ static void AccessoryButton(int index,const char* part) {
     if(ImGui::Button((std::string("Gerar 2 ")+part).c_str(),ImVec2(-1,32))) Queue("%* "+std::string(item.code)+" 2");
     ImGui::PopID();
 }
-static void StrikerGearList(int group,int armorSet=-1) {
+static void ClassGearList(int group,int characterClass,int armorSet=-1) {
     static int ammoQuantity=99;
     ImGui::PushID(group);
     if(group==3) {
@@ -155,46 +155,64 @@ static void StrikerGearList(int group,int armorSet=-1) {
         ImGui::TableSetupColumn("Código / nível",ImGuiTableColumnFlags_WidthFixed,120);
         ImGui::TableSetupColumn("Obter",ImGuiTableColumnFlags_WidthFixed,100);
         ImGui::TableHeadersRow();
-        for(int i=0;i<rf_striker::kGearCount;i++) {
-            const auto& item=rf_striker::kGear[i];
-            if(item.group!=group || (group==0 && item.armorSet!=armorSet)) continue;
+        for(int i=0;i<rf_accretia::kGearCount;i++) {
+            const auto& item=rf_accretia::kGear[i];
+            if(!(item.classMask&(1<<characterClass)) || item.group!=group || (group==0 && item.armorSet!=armorSet)) continue;
             ImGui::PushID(i); ImGui::TableNextRow(); ImGui::TableNextColumn();
             ImGui::TextWrapped("%s",item.label);
             if(ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s\n%s",item.name,item.english,item.note);
             ImGui::TableNextColumn(); ImGui::Text("%s\nNível %d",item.code,item.level);
             ImGui::TableNextColumn();
             int amount=group==3?ammoQuantity:item.quantity;
+            ImGui::BeginDisabled(!item.active);
             if(ImGui::Button(("Gerar "+std::to_string(amount)).c_str(),ImVec2(-1,32)))
                 Queue("%* "+std::string(item.code)+" "+std::to_string(amount));
+            ImGui::EndDisabled();
+            if(!item.active) ImGui::TextUnformatted("Consulta");
             ImGui::PopID();
         }
         ImGui::EndTable();
     }
     ImGui::PopID();
 }
-static void StrikerEquipment() {
-    static int armorSet=0;
-    ImGui::TextWrapped("Striker / Accretia — equipamentos para testes. Cada botão cria uma peça; não equipa nem substitui seus itens.");
+static void ClassEquipment(int characterClass) {
+    static int armorSets[8]={0,4,4,8,8,9,8,8};
+    int& armorSet=armorSets[characterClass];
+    ImGui::TextWrapped("%s / Accretia — equipamentos para testes. Cada botão cria uma peça; não equipa nem substitui seus itens.",rf_builds::kClasses[characterClass].name);
     ImGui::TextWrapped("Códigos e níveis conferidos na base local. Bônus de conjunto e desempenho não calculados. Passe o mouse nos nomes para ver os detalhes.");
-    if(ImGui::CollapsingHeader("Armaduras Launcher",ImGuiTreeNodeFlags_DefaultOpen)) {
+    ImGui::TextWrapped("Respeite os requisitos de PT, classe e nível dos itens. As sugestões não alteram essas regras.");
+    if(ImGui::CollapsingHeader("Armaduras por linha de perícia",ImGuiTreeNodeFlags_DefaultOpen)) {
         ImGui::SetNextItemWidth(-1);
-        ImGui::Combo("##armorSet",&armorSet,rf_striker::kArmorSets,rf_striker::kArmorSetCount);
-        ImGui::TextWrapped("Ancient Launcher aparece como Didalos Tactical nesta base. Archon confirmado: nível 50; Strength Intense 55 é tipo C.");
-        StrikerGearList(0,armorSet);
+        if(ImGui::BeginCombo("##armorSet",rf_accretia::kArmorSets[armorSet].name)) {
+            for(int i=0;i<rf_accretia::kArmorSetCount;i++)
+                if((rf_accretia::kArmorSets[i].classMask&(1<<characterClass)) &&
+                   ImGui::Selectable(rf_accretia::kArmorSets[i].name,armorSet==i)) armorSet=i;
+            ImGui::EndCombo();
+        }
+        ImGui::TextWrapped("Ancient: Didalos Tactical na base. Archon confirmado: 50. Strength Intense é C, não Archon. Warrior B: 50, pois o set B 55 não está todo ativo.");
+        ClassGearList(0,characterClass,armorSet);
     }
-    if(ImGui::CollapsingHeader("Armas: Cerberus, Leon e lança-chamas")) {
-        ImGui::TextWrapped("Cerberus High: nível 45; selado: 50. Leon C: 55, foguetes IK. Intense Dark Flame: 55, combustível J. Não são a mesma arma.");
-        StrikerGearList(1);
+    if(ImGui::CollapsingHeader("Armas para a classe")) {
+        ImGui::TextWrapped("Relic High locais podem exigir nível 45; armas Intense 55 não são Relic. Confira o tipo de munição e se a arma usa uma ou duas mãos.");
+        ClassGearList(1,characterClass);
     }
-    if(ImGui::CollapsingHeader("Siege Kits: Launcher / Flame, níveis 50 e 55")) {
+    if(characterClass==0 && ImGui::CollapsingHeader("Siege Kits: Launcher / Flame, níveis 50 e 55")) {
         ImGui::TextWrapped("Escolha o kit correspondente à arma. Confira o requisito do item antes de usar.");
-        StrikerGearList(2);
+        ClassGearList(2,characterClass);
     }
-    if(ImGui::CollapsingHeader("Munição: foguetes e combustível")) {
-        ImGui::TextWrapped("Foguetes IK: Cerberus e Leon C. Combustível J: Intense Dark Flame Launcher.");
-        StrikerGearList(3);
+    if((characterClass<3 || characterClass>=6) && ImGui::CollapsingHeader("Munição / granadas para a classe")) {
+        ImGui::TextWrapped("Use o tipo indicado nos detalhes da arma e da munição. Granadas de suporte não têm o mesmo efeito das ofensivas.");
+        ClassGearList(3,characterClass);
     }
-    if(ImGui::CollapsingHeader("Jetpack e capa de GM")) StrikerGearList(4);
+    if(characterClass>=5 && ImGui::CollapsingHeader("Escudos: Intense e Superior C")) {
+        ImGui::TextWrapped("Escudo exige arma de uma mão. Lançador de granadas e armas de duas mãos não podem ser usados junto do escudo.");
+        ClassGearList(5,characterClass);
+    }
+    if(characterClass>=6 && ImGui::CollapsingHeader("Torres / suporte — consulta")) {
+        ImGui::TextWrapped("Torres 50/55 localizadas, mas sem ativação declarada. Criação e montagem não validadas; botões bloqueados.");
+        ClassGearList(6,characterClass);
+    }
+    if(ImGui::CollapsingHeader("Jetpack e capa de GM")) ClassGearList(4,characterClass);
     ImGui::TextWrapped("Para talics, gemas, aprimorador e modo GM de upgrade, use a aba Upgrades. Gerar a arma não aplica +7 automaticamente.");
 }
 static void Recommendations() {
@@ -211,8 +229,7 @@ static void Recommendations() {
     ImGui::TextWrapped("Foco: %s. Escolha manual para consulta; não altera sua classe.",rf_builds::kClasses[characterClass].role);
     if(!ImGui::BeginTabBar("recommendationSections")) return;
     if(ImGui::BeginTabItem("Equipamentos")) {
-        if(characterClass==0) StrikerEquipment();
-        else ImGui::TextWrapped("Equipamentos desta classe em breve. Por enquanto, somente Striker.");
+        ClassEquipment(characterClass);
         ImGui::EndTabItem();
     }
     if(ImGui::BeginTabItem("Joias")) {

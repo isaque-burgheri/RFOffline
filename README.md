@@ -148,7 +148,51 @@ de gemas encontrados. O botão de upgrade garantido envia `%godhand` e alterna o
 
 Dentro de Builds, selecione **Accretia → Striker → Equipamentos** para testar
 armaduras, armas e acessórios de combate. A subaba **Joias** preserva as
-combinações anteriores. Equipamentos das outras classes aparecem como “em breve”.
+combinações anteriores. **As oito classes de Accretia possuem equipamentos**;
+Bellato e Cora continuam como “em breve”.
+
+O catálogo de recomendações reúne **103 entradas únicas**, sendo **101 ativas**
+e duas torres apenas para consulta. São **12 sets completos** nas três linhas:
+
+| Classes | Linha de armadura | Opções de armas e extras |
+| --- | --- | --- |
+| Striker | Launcher | Cerberus, Leon, lança-chamas, Siege Kits e munição |
+| Dementer | Ranger | Gatling Intense, Leon Gatling C e M-72 Relic, com munição compatível |
+| Phantom Shadow | Ranger | Opções de tiro e sabre de uma mão; o sabre não é faca de arremesso |
+| Punisher | Warrior | Espada e machado Intense, Man Eater e Armor Killer Relic |
+| Assaulter | Warrior | Lança e martelo Intense, Vengeance Relic e Leon Lança C |
+| Mercenary | Warrior | Armas de uma mão e escudos Accretia Intense/Superior C |
+| Scientist | Warrior | Sabres, lançador de granadas, granadas de suporte e escudos |
+| Battle Leader | Warrior | Sabre, lançador de granadas, granadas e escudos |
+
+As quatro variantes de cada linha são Ancient/Didalos Tactical 50, Archon/Empire
+Executor 50, Intense B e Strength Intense C 55. **Warrior B usa o set 50**: quatro
+peças do B 55 estavam inativas na base consultada. Ranger e Launcher B usam 55.
+Não se alterou nenhuma ativação para liberar equipamentos.
+
+Os códigos da tabela externa não foram presumidos corretos. Escudos locais:
+`idaab55` e `idata56` (ambos exigem 55). Lançador de granadas: `iwgeb55`, com munição O.
+Os cartuchos e granadas foram conferidos contra os tipos das armas. Escudos
+exigem arma de uma mão; não podem ser equipados simultaneamente com o lançador
+de granadas ou com armas de duas mãos. Requisitos de PT/classe continuam valendo.
+
+Torres `gtaa005` e `gtaa007` foram localizadas nos níveis 50/55. Como sua tabela
+não declara ativação e a montagem não foi validada, aparecem identificadas
+apenas para consulta, sem botão de criação habilitado. Não se inventaram materiais de montagem.
+
+Para reconferir os equipamentos de todas as classes e gerar o cabeçalho usado pelo mod:
+
+```powershell
+python .\gm-painel\catalogo\gerar_equipamentos_striker.py
+python .\gm-painel\catalogo\gerar_equipamentos_accretia.py
+.\gm-painel\build.ps1
+```
+
+O gerador valida os 12 sets por raça, nível, ativação e linha de perícia nos
+campos da base, além da compatibilidade de munições e das armas de uma mão.
+As classes são sugestões de uso, sem alterar as permissões do equipamento.
+
+#### Equipamentos preservados de Striker
 
 O painel inclui **36 entradas verificadas** para Striker:
 
@@ -174,6 +218,7 @@ Para reconferir e gerar o cabeçalho dos equipamentos, sem acessar personagens:
 
 ```powershell
 python .\gm-painel\catalogo\gerar_equipamentos_striker.py
+python .\gm-painel\catalogo\gerar_equipamentos_accretia.py
 .\gm-painel\build.ps1
 ```
 
@@ -304,6 +349,11 @@ O executável original do jogo não é modificado pelo instalador do painel.
   O teste DirectX isolado mostrou as recomendações do Striker, as 38 opções
   de upgrade e a busca sem acento retornando as 14 talics.
   Essa revisão ainda precisa de confirmação dentro do RF real.
+- Na ampliação para todas as classes, o gerador validou 103 entradas únicas,
+  12 sets de cinco peças, os oito perfis, munições e armas de uma mão.
+  O host DirectX mostrou a troca entre Striker, Assaulter, Dementer e Battle Leader,
+  com linhas de armadura distintas e seções de escudo/suporte para especialistas.
+  Equipar e usar cada opção dentro do RF real continua pendente de teste.
 - O preparo é testado de forma isolada, com pacote oficial e arquivos mínimos
   de cliente fictício. Esse teste não inicia servidor nem jogo e não prova jogabilidade.
 - Em 13/12/2026, o teste isolado passou no Windows PowerShell: recusou cliente

@@ -40,6 +40,9 @@
 !/gm-painel/catalogo/gerar_equipamentos_striker.py
 !/gm-painel/catalogo/equipamentos_striker.h
 !/gm-painel/catalogo/equipamentos_striker_verificados.json
+!/gm-painel/catalogo/gerar_equipamentos_accretia.py
+!/gm-painel/catalogo/equipamentos_accretia.h
+!/gm-painel/catalogo/equipamentos_accretia_verificados.json
 !/gm-painel/build/
 /gm-painel/build/*
 !/gm-painel/build/d3d9.dll
