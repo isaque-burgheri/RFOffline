@@ -1,8 +1,9 @@
 {
-  "total": 56524,
+  "total": 57006,
   "active": 50457,
   "tables": {
     "amuletitem": 1116,
+    "animusitem": 8,
     "bagitem": 6,
     "batteryitem": 10,
     "battledungeonitem": 46,
@@ -11,9 +12,11 @@
     "bulletitem": 395,
     "cloakitem": 1980,
     "couponitem": 20,
+    "eventitem": 4,
     "faceitem": 80,
     "forceitem": 94,
     "gauntletitem": 7210,
+    "guardtoweritem": 63,
     "helmetitem": 7543,
     "loweritem": 7203,
     "maketoolitem": 8,
@@ -29,12 +32,14 @@
     "shoeitem": 7210,
     "siegekititem": 31,
     "ticketitem": 12,
+    "timeritem": 407,
     "townitem": 78,
     "trapitem": 53,
     "unitkeyitem": 4,
     "upperitem": 7210,
     "weaponitem": 10090
   },
+  "activation_unknown": 482,
   "ambiguous_codes": [
     "bxbbb05",
     "igafb04",

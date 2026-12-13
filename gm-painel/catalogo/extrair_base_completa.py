@@ -12,7 +12,12 @@ labels = dict(amuletitem='Amuletos', ringitem='Anéis', weaponitem='Armas', helm
               upperitem='Peitorais', loweritem='Calças', gauntletitem='Luvas', shoeitem='Botas',
               cloakitem='Capas', shielditem='Escudos', boxitem='Caixas e pacotes', resourceitem='Recursos',
               potionitem='Poções', siegekititem='Siege kits', bulletitem='Munições', oreitem='Minérios',
-              maketoolitem='Ferramentas', bootyitem='Materiais e loot')
+              maketoolitem='Ferramentas', bootyitem='Materiais e loot', animusitem='Animus',
+              bagitem='Mochilas', batteryitem='Baterias', battledungeonitem='Chaves de dungeon',
+              couponitem='Cupons', eventitem='Eventos', faceitem='Rostos', forceitem='Forças',
+              guardtoweritem='Torres', mapitem='Mapas', npclinkitem='Serviços NPC', radaritem='Radares',
+              recoveryitem='Recuperação', ticketitem='Ingressos', timeritem='Itens temporários',
+              townitem='Cidades', trapitem='Armadilhas', unitkeyitem='Chaves de unidades')
 clean = lambda x: re.sub(r'[\t\r\n\x00]+', ' ', str(x if x is not None else '')).strip()
 fold = lambda x: unicodedata.normalize('NFKD', x).encode('ascii', 'ignore').decode().lower()
 items = {}
@@ -29,7 +34,7 @@ with sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True) as con:
     counts = collections.Counter()
     for table in tables:
         columns = {r[1] for r in con.execute(f'PRAGMA table_info("{table}")')}
-        if not {'m_strCode', 'm_bExist'}.issubset(columns):
+        if 'm_strCode' not in columns:
             continue
         strings = {}
         if con.execute('SELECT 1 FROM sqlite_master WHERE name=?', (table+'_str',)).fetchone():
@@ -53,8 +58,10 @@ with sqlite3.connect(database.resolve().as_uri() + '?mode=ro', uri=True) as con:
             if upgrade == 1:
                 en += ' / Ignorant' if code == 'irtal01' else ''
             note = ('Pode sortear gemas: ' + ', '.join(box_outputs[code])) if upgrade == 3 else ''
+            if 'm_bExist' not in columns:
+                note = 'Ativação não declarada nesta tabela; código disponível para consulta.'
             level = row['m_nLevelLim'] if 'm_nLevelLim' in columns else 0
-            fields = [code, pt, en, category, race, int(row['m_bExist'] == 1), level, upgrade,
+            fields = [code, pt, en, category, race, int(row['m_bExist'] == 1) if 'm_bExist' in columns else 0, level, upgrade,
                       fold(' '.join([code, pt, en, category, note])), note]
             items[code] = fields
             counts[table] += 1
@@ -65,6 +72,7 @@ assert sum(x[7] == 2 for x in items.values()) == 16
 header = '# RFOffline item catalog v1: code\tpt\ten\tcategory\trace_mask\tactive\tlevel\tupgrade_group\tsearch\tnote\n'
 (folder / 'catalogo_completo.tsv').write_text(header + ''.join('\t'.join(map(clean, x))+'\n' for x in items.values()), encoding='utf-8')
 summary = dict(total=len(items), active=sum(x[5] for x in items.values()), tables=dict(counts),
+               activation_unknown=sum(x[9].startswith('Ativação não declarada') for x in items.values()),
                ambiguous_codes=sorted(ambiguous),
                upgrades=dict(collections.Counter(str(x[7]) for x in items.values() if x[7])),
                source='gamedata_rf2232.db; content only; read-only')

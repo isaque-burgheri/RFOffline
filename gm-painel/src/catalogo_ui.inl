@@ -113,7 +113,7 @@ static void CatalogList(CatalogView& view,bool upgrades) {
             int index=view.matches[row]; const auto& item=fullCatalog[index];
             ImGui::PushID(index); ImGui::TableNextRow(); ImGui::TableNextColumn();
             if(ImGui::Selectable(item.name.c_str(),view.selected==index,ImGuiSelectableFlags_SpanAllColumns)) view.selected=index;
-            if(ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s\n%s",item.english.c_str(),item.active?"Ativo na base":"Inativo ou código ambíguo; criação bloqueada",item.note.c_str());
+            if(ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s\n%s",item.english.c_str(),item.active?"Ativo na base":"Criação bloqueada; consulte o detalhe do item",item.note.c_str());
             ImGui::TableNextColumn(); ImGui::TextUnformatted(item.code.c_str());
             ImGui::TableNextColumn(); ImGui::TextUnformatted(item.category.c_str()); ImGui::PopID();
         }
@@ -123,7 +123,7 @@ static void CatalogList(CatalogView& view,bool upgrades) {
         const auto& item=fullCatalog[view.selected];
         ImGui::TextWrapped("%s — %s | nível %d",item.name.c_str(),item.english.c_str(),item.level);
         if(!item.note.empty()) ImGui::TextWrapped("%s",item.note.c_str());
-        if(!item.active) ImGui::TextWrapped("Criação bloqueada: item inativo ou código duplicado na base.");
+        if(!item.active) ImGui::TextWrapped("Criação bloqueada: item inativo, código duplicado ou ativação não declarada na base.");
         ImGui::BeginDisabled(!item.active);
         if(ImGui::Button("Criar item na mochila",ImVec2(-1,34))) Queue("%* "+item.code+" "+std::to_string(quantity));
         ImGui::EndDisabled();

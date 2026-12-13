@@ -15,7 +15,7 @@ uma DLL pronta para uso. O cliente do jogo e o pacote do emulador são externos.
 - Tela cheia na resolução do monitor principal ao iniciar pelo atalho.
 - Painel GM desenhado no DirectX 9 do próprio cliente, inclusive em tela cheia.
 - Busca de itens por nome/código, filtro de raça e quantidade de 1 a 99.
-- Catálogo extraído da base local: **56.524 códigos únicos**, com **50.457 ativos**.
+- Catálogo extraído da base local: **57.006 códigos únicos**, com **50.457 ativos**.
 - Filtros de categoria, raça e ativação, com busca por nome português, inglês ou código.
 - Aba **Upgrades**: 14 talics, 16 gemas, 7 pacotes que contêm gemas nas saídas
   cadastradas e o aprimorador. A quantidade é ajustável.
@@ -28,6 +28,9 @@ uma DLL pronta para uso. O cliente do jogo e o pacote do emulador são externos.
 O catálogo representa os códigos encontrados nas tabelas de itens desta base,
 não todas as versões de RF. Há 27 códigos duplicados/ambíguos: permanecem
 visíveis ao desmarcar “Somente ativos”, com criação bloqueada, assim como os inativos.
+Outros 482 códigos vêm de tabelas sem declaração de ativação (Animus, eventos,
+torres e itens temporários): estão incluídos para consulta, identificados e
+com criação bloqueada nesta interface até que sejam validados.
 Ativação na base não garante que todos os efeitos/sistemas sejam implementados pelo emulador.
 O servidor verifica a permissão da conta a cada comando: instalar a DLL não
 transforma uma conta comum em GM.
