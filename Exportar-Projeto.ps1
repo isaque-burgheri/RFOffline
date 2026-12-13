@@ -1,0 +1,29 @@
+param([string]$Destino = (Join-Path $PSScriptRoot 'dist\RFOffline-GitHub'))
+$ErrorActionPreference = 'Stop'
+$root = [IO.Path]::GetFullPath($PSScriptRoot)
+$destination = [IO.Path]::GetFullPath($Destino)
+if (Test-Path -LiteralPath $destination) { throw 'O destino ja existe. Escolha uma pasta nova.' }
+$files = @('.gitignore','.gitattributes','README.md','Preparar-RF.ps1','Preparar-RF.cmd','Exportar-Projeto.ps1',
+    'Jogar-RF.ps1','Jogar-RF.cmd','Iniciar-RF.ps1','Iniciar-RF.cmd','Abrir-Painel.cmd',
+    'Gerenciar-Painel-GM.ps1','Ativar-Painel-GM.cmd','Desativar-Painel-GM.cmd',
+    'gm-painel\build.ps1','gm-painel\build\d3d9.dll',
+    'gm-painel\tests\dx9_host.cpp','gm-painel\tests\wrapper_compile.cpp',
+    'gm-painel\tests\gerar_wrapper.py','gm-painel\tests\device_methods.json',
+    'gm-painel\catalogo\catalogo_itens.h','gm-painel\catalogo\itens_inativos.h',
+    'tests\Testar-Preparacao.ps1')
+foreach ($folder in @('gm-painel\src','gm-painel\vendor\imgui-1.93.1')) {
+    $files += Get-ChildItem -LiteralPath (Join-Path $root $folder) -File -Recurse |
+        ForEach-Object { $_.FullName.Substring($root.Length+1) }
+}
+foreach ($relative in $files) {
+    $source = Join-Path $root $relative
+    if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw "Arquivo ausente: $relative" }
+    $resolvedSource = [IO.Path]::GetFullPath($source)
+    if (-not $resolvedSource.StartsWith($root + '\', [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Caminho de origem fora do projeto.'
+    }
+    $target = Join-Path $destination $relative
+    New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
+    Copy-Item -LiteralPath $source -Destination $target
+}
+Write-Host "Projeto exportado sem contas, progresso, cliente ou servidor: $destination"

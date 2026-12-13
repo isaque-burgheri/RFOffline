@@ -1,0 +1,1613 @@
+[
+  {
+    "slot": 0,
+    "return_type": "HRESULT",
+    "name": "QueryInterface",
+    "declarations": [
+      "REFIID riid",
+      "void** ppvObject"
+    ],
+    "argument_names": [
+      "riid",
+      "ppvObject"
+    ]
+  },
+  {
+    "slot": 1,
+    "return_type": "ULONG",
+    "name": "AddRef",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 2,
+    "return_type": "ULONG",
+    "name": "Release",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 3,
+    "return_type": "HRESULT",
+    "name": "TestCooperativeLevel",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 4,
+    "return_type": "UINT",
+    "name": "GetAvailableTextureMem",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 5,
+    "return_type": "HRESULT",
+    "name": "EvictManagedResources",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 6,
+    "return_type": "HRESULT",
+    "name": "GetDirect3D",
+    "declarations": [
+      "IDirect3D9** ppD3D9"
+    ],
+    "argument_names": [
+      "ppD3D9"
+    ]
+  },
+  {
+    "slot": 7,
+    "return_type": "HRESULT",
+    "name": "GetDeviceCaps",
+    "declarations": [
+      "D3DCAPS9* pCaps"
+    ],
+    "argument_names": [
+      "pCaps"
+    ]
+  },
+  {
+    "slot": 8,
+    "return_type": "HRESULT",
+    "name": "GetDisplayMode",
+    "declarations": [
+      "UINT iSwapChain",
+      "D3DDISPLAYMODE* pMode"
+    ],
+    "argument_names": [
+      "iSwapChain",
+      "pMode"
+    ]
+  },
+  {
+    "slot": 9,
+    "return_type": "HRESULT",
+    "name": "GetCreationParameters",
+    "declarations": [
+      "D3DDEVICE_CREATION_PARAMETERS *pParameters"
+    ],
+    "argument_names": [
+      "pParameters"
+    ]
+  },
+  {
+    "slot": 10,
+    "return_type": "HRESULT",
+    "name": "SetCursorProperties",
+    "declarations": [
+      "UINT XHotSpot",
+      "UINT YHotSpot",
+      "IDirect3DSurface9* pCursorBitmap"
+    ],
+    "argument_names": [
+      "XHotSpot",
+      "YHotSpot",
+      "pCursorBitmap"
+    ]
+  },
+  {
+    "slot": 11,
+    "return_type": "void",
+    "name": "SetCursorPosition",
+    "declarations": [
+      "int X",
+      "int Y",
+      "DWORD Flags"
+    ],
+    "argument_names": [
+      "X",
+      "Y",
+      "Flags"
+    ]
+  },
+  {
+    "slot": 12,
+    "return_type": "WINBOOL",
+    "name": "ShowCursor",
+    "declarations": [
+      "WINBOOL bShow"
+    ],
+    "argument_names": [
+      "bShow"
+    ]
+  },
+  {
+    "slot": 13,
+    "return_type": "HRESULT",
+    "name": "CreateAdditionalSwapChain",
+    "declarations": [
+      "D3DPRESENT_PARAMETERS* pPresentationParameters",
+      "IDirect3DSwapChain9** pSwapChain"
+    ],
+    "argument_names": [
+      "pPresentationParameters",
+      "pSwapChain"
+    ]
+  },
+  {
+    "slot": 14,
+    "return_type": "HRESULT",
+    "name": "GetSwapChain",
+    "declarations": [
+      "UINT iSwapChain",
+      "IDirect3DSwapChain9** pSwapChain"
+    ],
+    "argument_names": [
+      "iSwapChain",
+      "pSwapChain"
+    ]
+  },
+  {
+    "slot": 15,
+    "return_type": "UINT",
+    "name": "GetNumberOfSwapChains",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 16,
+    "return_type": "HRESULT",
+    "name": "Reset",
+    "declarations": [
+      "D3DPRESENT_PARAMETERS* pPresentationParameters"
+    ],
+    "argument_names": [
+      "pPresentationParameters"
+    ]
+  },
+  {
+    "slot": 17,
+    "return_type": "HRESULT",
+    "name": "Present",
+    "declarations": [
+      "const RECT *src_rect",
+      "const RECT *dst_rect",
+      "HWND dst_window_override",
+      "const RGNDATA *dirty_region"
+    ],
+    "argument_names": [
+      "src_rect",
+      "dst_rect",
+      "dst_window_override",
+      "dirty_region"
+    ]
+  },
+  {
+    "slot": 18,
+    "return_type": "HRESULT",
+    "name": "GetBackBuffer",
+    "declarations": [
+      "UINT iSwapChain",
+      "UINT iBackBuffer",
+      "D3DBACKBUFFER_TYPE Type",
+      "IDirect3DSurface9** ppBackBuffer"
+    ],
+    "argument_names": [
+      "iSwapChain",
+      "iBackBuffer",
+      "Type",
+      "ppBackBuffer"
+    ]
+  },
+  {
+    "slot": 19,
+    "return_type": "HRESULT",
+    "name": "GetRasterStatus",
+    "declarations": [
+      "UINT iSwapChain",
+      "D3DRASTER_STATUS* pRasterStatus"
+    ],
+    "argument_names": [
+      "iSwapChain",
+      "pRasterStatus"
+    ]
+  },
+  {
+    "slot": 20,
+    "return_type": "HRESULT",
+    "name": "SetDialogBoxMode",
+    "declarations": [
+      "WINBOOL bEnableDialogs"
+    ],
+    "argument_names": [
+      "bEnableDialogs"
+    ]
+  },
+  {
+    "slot": 21,
+    "return_type": "void",
+    "name": "SetGammaRamp",
+    "declarations": [
+      "UINT swapchain_idx",
+      "DWORD flags",
+      "const D3DGAMMARAMP *ramp"
+    ],
+    "argument_names": [
+      "swapchain_idx",
+      "flags",
+      "ramp"
+    ]
+  },
+  {
+    "slot": 22,
+    "return_type": "void",
+    "name": "GetGammaRamp",
+    "declarations": [
+      "UINT iSwapChain",
+      "D3DGAMMARAMP* pRamp"
+    ],
+    "argument_names": [
+      "iSwapChain",
+      "pRamp"
+    ]
+  },
+  {
+    "slot": 23,
+    "return_type": "HRESULT",
+    "name": "CreateTexture",
+    "declarations": [
+      "UINT Width",
+      "UINT Height",
+      "UINT Levels",
+      "DWORD Usage",
+      "D3DFORMAT Format",
+      "D3DPOOL Pool",
+      "IDirect3DTexture9** ppTexture",
+      "HANDLE* pSharedHandle"
+    ],
+    "argument_names": [
+      "Width",
+      "Height",
+      "Levels",
+      "Usage",
+      "Format",
+      "Pool",
+      "ppTexture",
+      "pSharedHandle"
+    ]
+  },
+  {
+    "slot": 24,
+    "return_type": "HRESULT",
+    "name": "CreateVolumeTexture",
+    "declarations": [
+      "UINT Width",
+      "UINT Height",
+      "UINT Depth",
+      "UINT Levels",
+      "DWORD Usage",
+      "D3DFORMAT Format",
+      "D3DPOOL Pool",
+      "IDirect3DVolumeTexture9** ppVolumeTexture",
+      "HANDLE* pSharedHandle"
+    ],
+    "argument_names": [
+      "Width",
+      "Height",
+      "Depth",
+      "Levels",
+      "Usage",
+      "Format",
+      "Pool",
+      "ppVolumeTexture",
+      "pSharedHandle"
+    ]
+  },
+  {
+    "slot": 25,
+    "return_type": "HRESULT",
+    "name": "CreateCubeTexture",
+    "declarations": [
+      "UINT EdgeLength",
+      "UINT Levels",
+      "DWORD Usage",
+      "D3DFORMAT Format",
+      "D3DPOOL Pool",
+      "IDirect3DCubeTexture9** ppCubeTexture",
+      "HANDLE* pSharedHandle"
+    ],
+    "argument_names": [
+      "EdgeLength",
+      "Levels",
+      "Usage",
+      "Format",
+      "Pool",
+      "ppCubeTexture",
+      "pSharedHandle"
+    ]
+  },
+  {
+    "slot": 26,
+    "return_type": "HRESULT",
+    "name": "CreateVertexBuffer",
+    "declarations": [
+      "UINT Length",
+      "DWORD Usage",
+      "DWORD FVF",
+      "D3DPOOL Pool",
+      "IDirect3DVertexBuffer9** ppVertexBuffer",
+      "HANDLE* pSharedHandle"
+    ],
+    "argument_names": [
+      "Length",
+      "Usage",
+      "FVF",
+      "Pool",
+      "ppVertexBuffer",
+      "pSharedHandle"
+    ]
+  },
+  {
+    "slot": 27,
+    "return_type": "HRESULT",
+    "name": "CreateIndexBuffer",
+    "declarations": [
+      "UINT Length",
+      "DWORD Usage",
+      "D3DFORMAT Format",
+      "D3DPOOL Pool",
+      "IDirect3DIndexBuffer9** ppIndexBuffer",
+      "HANDLE* pSharedHandle"
+    ],
+    "argument_names": [
+      "Length",
+      "Usage",
+      "Format",
+      "Pool",
+      "ppIndexBuffer",
+      "pSharedHandle"
+    ]
+  },
+  {
+    "slot": 28,
+    "return_type": "HRESULT",
+    "name": "CreateRenderTarget",
+    "declarations": [
+      "UINT Width",
+      "UINT Height",
+      "D3DFORMAT Format",
+      "D3DMULTISAMPLE_TYPE MultiSample",
+      "DWORD MultisampleQuality",
+      "WINBOOL Lockable",
+      "IDirect3DSurface9** ppSurface",
+      "HANDLE* pSharedHandle"
+    ],
+    "argument_names": [
+      "Width",
+      "Height",
+      "Format",
+      "MultiSample",
+      "MultisampleQuality",
+      "Lockable",
+      "ppSurface",
+      "pSharedHandle"
+    ]
+  },
+  {
+    "slot": 29,
+    "return_type": "HRESULT",
+    "name": "CreateDepthStencilSurface",
+    "declarations": [
+      "UINT Width",
+      "UINT Height",
+      "D3DFORMAT Format",
+      "D3DMULTISAMPLE_TYPE MultiSample",
+      "DWORD MultisampleQuality",
+      "WINBOOL Discard",
+      "IDirect3DSurface9** ppSurface",
+      "HANDLE* pSharedHandle"
+    ],
+    "argument_names": [
+      "Width",
+      "Height",
+      "Format",
+      "MultiSample",
+      "MultisampleQuality",
+      "Discard",
+      "ppSurface",
+      "pSharedHandle"
+    ]
+  },
+  {
+    "slot": 30,
+    "return_type": "HRESULT",
+    "name": "UpdateSurface",
+    "declarations": [
+      "IDirect3DSurface9 *src_surface",
+      "const RECT *src_rect",
+      "IDirect3DSurface9 *dst_surface",
+      "const POINT *dst_point"
+    ],
+    "argument_names": [
+      "src_surface",
+      "src_rect",
+      "dst_surface",
+      "dst_point"
+    ]
+  },
+  {
+    "slot": 31,
+    "return_type": "HRESULT",
+    "name": "UpdateTexture",
+    "declarations": [
+      "IDirect3DBaseTexture9* pSourceTexture",
+      "IDirect3DBaseTexture9* pDestinationTexture"
+    ],
+    "argument_names": [
+      "pSourceTexture",
+      "pDestinationTexture"
+    ]
+  },
+  {
+    "slot": 32,
+    "return_type": "HRESULT",
+    "name": "GetRenderTargetData",
+    "declarations": [
+      "IDirect3DSurface9* pRenderTarget",
+      "IDirect3DSurface9* pDestSurface"
+    ],
+    "argument_names": [
+      "pRenderTarget",
+      "pDestSurface"
+    ]
+  },
+  {
+    "slot": 33,
+    "return_type": "HRESULT",
+    "name": "GetFrontBufferData",
+    "declarations": [
+      "UINT iSwapChain",
+      "IDirect3DSurface9* pDestSurface"
+    ],
+    "argument_names": [
+      "iSwapChain",
+      "pDestSurface"
+    ]
+  },
+  {
+    "slot": 34,
+    "return_type": "HRESULT",
+    "name": "StretchRect",
+    "declarations": [
+      "IDirect3DSurface9 *src_surface",
+      "const RECT *src_rect",
+      "IDirect3DSurface9 *dst_surface",
+      "const RECT *dst_rect",
+      "D3DTEXTUREFILTERTYPE filter"
+    ],
+    "argument_names": [
+      "src_surface",
+      "src_rect",
+      "dst_surface",
+      "dst_rect",
+      "filter"
+    ]
+  },
+  {
+    "slot": 35,
+    "return_type": "HRESULT",
+    "name": "ColorFill",
+    "declarations": [
+      "IDirect3DSurface9 *surface",
+      "const RECT *rect",
+      "D3DCOLOR color"
+    ],
+    "argument_names": [
+      "surface",
+      "rect",
+      "color"
+    ]
+  },
+  {
+    "slot": 36,
+    "return_type": "HRESULT",
+    "name": "CreateOffscreenPlainSurface",
+    "declarations": [
+      "UINT Width",
+      "UINT Height",
+      "D3DFORMAT Format",
+      "D3DPOOL Pool",
+      "IDirect3DSurface9** ppSurface",
+      "HANDLE* pSharedHandle"
+    ],
+    "argument_names": [
+      "Width",
+      "Height",
+      "Format",
+      "Pool",
+      "ppSurface",
+      "pSharedHandle"
+    ]
+  },
+  {
+    "slot": 37,
+    "return_type": "HRESULT",
+    "name": "SetRenderTarget",
+    "declarations": [
+      "DWORD RenderTargetIndex",
+      "IDirect3DSurface9* pRenderTarget"
+    ],
+    "argument_names": [
+      "RenderTargetIndex",
+      "pRenderTarget"
+    ]
+  },
+  {
+    "slot": 38,
+    "return_type": "HRESULT",
+    "name": "GetRenderTarget",
+    "declarations": [
+      "DWORD RenderTargetIndex",
+      "IDirect3DSurface9** ppRenderTarget"
+    ],
+    "argument_names": [
+      "RenderTargetIndex",
+      "ppRenderTarget"
+    ]
+  },
+  {
+    "slot": 39,
+    "return_type": "HRESULT",
+    "name": "SetDepthStencilSurface",
+    "declarations": [
+      "IDirect3DSurface9* pNewZStencil"
+    ],
+    "argument_names": [
+      "pNewZStencil"
+    ]
+  },
+  {
+    "slot": 40,
+    "return_type": "HRESULT",
+    "name": "GetDepthStencilSurface",
+    "declarations": [
+      "IDirect3DSurface9** ppZStencilSurface"
+    ],
+    "argument_names": [
+      "ppZStencilSurface"
+    ]
+  },
+  {
+    "slot": 41,
+    "return_type": "HRESULT",
+    "name": "BeginScene",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 42,
+    "return_type": "HRESULT",
+    "name": "EndScene",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 43,
+    "return_type": "HRESULT",
+    "name": "Clear",
+    "declarations": [
+      "DWORD rect_count",
+      "const D3DRECT *rects",
+      "DWORD flags",
+      "D3DCOLOR color",
+      "float z",
+      "DWORD stencil"
+    ],
+    "argument_names": [
+      "rect_count",
+      "rects",
+      "flags",
+      "color",
+      "z",
+      "stencil"
+    ]
+  },
+  {
+    "slot": 44,
+    "return_type": "HRESULT",
+    "name": "SetTransform",
+    "declarations": [
+      "D3DTRANSFORMSTATETYPE state",
+      "const D3DMATRIX *matrix"
+    ],
+    "argument_names": [
+      "state",
+      "matrix"
+    ]
+  },
+  {
+    "slot": 45,
+    "return_type": "HRESULT",
+    "name": "GetTransform",
+    "declarations": [
+      "D3DTRANSFORMSTATETYPE State",
+      "D3DMATRIX* pMatrix"
+    ],
+    "argument_names": [
+      "State",
+      "pMatrix"
+    ]
+  },
+  {
+    "slot": 46,
+    "return_type": "HRESULT",
+    "name": "MultiplyTransform",
+    "declarations": [
+      "D3DTRANSFORMSTATETYPE state",
+      "const D3DMATRIX *matrix"
+    ],
+    "argument_names": [
+      "state",
+      "matrix"
+    ]
+  },
+  {
+    "slot": 47,
+    "return_type": "HRESULT",
+    "name": "SetViewport",
+    "declarations": [
+      "const D3DVIEWPORT9 *viewport"
+    ],
+    "argument_names": [
+      "viewport"
+    ]
+  },
+  {
+    "slot": 48,
+    "return_type": "HRESULT",
+    "name": "GetViewport",
+    "declarations": [
+      "D3DVIEWPORT9* pViewport"
+    ],
+    "argument_names": [
+      "pViewport"
+    ]
+  },
+  {
+    "slot": 49,
+    "return_type": "HRESULT",
+    "name": "SetMaterial",
+    "declarations": [
+      "const D3DMATERIAL9 *material"
+    ],
+    "argument_names": [
+      "material"
+    ]
+  },
+  {
+    "slot": 50,
+    "return_type": "HRESULT",
+    "name": "GetMaterial",
+    "declarations": [
+      "D3DMATERIAL9* pMaterial"
+    ],
+    "argument_names": [
+      "pMaterial"
+    ]
+  },
+  {
+    "slot": 51,
+    "return_type": "HRESULT",
+    "name": "SetLight",
+    "declarations": [
+      "DWORD index",
+      "const D3DLIGHT9 *light"
+    ],
+    "argument_names": [
+      "index",
+      "light"
+    ]
+  },
+  {
+    "slot": 52,
+    "return_type": "HRESULT",
+    "name": "GetLight",
+    "declarations": [
+      "DWORD Index",
+      "D3DLIGHT9* arg1"
+    ],
+    "argument_names": [
+      "Index",
+      "arg1"
+    ]
+  },
+  {
+    "slot": 53,
+    "return_type": "HRESULT",
+    "name": "LightEnable",
+    "declarations": [
+      "DWORD Index",
+      "WINBOOL Enable"
+    ],
+    "argument_names": [
+      "Index",
+      "Enable"
+    ]
+  },
+  {
+    "slot": 54,
+    "return_type": "HRESULT",
+    "name": "GetLightEnable",
+    "declarations": [
+      "DWORD Index",
+      "WINBOOL* pEnable"
+    ],
+    "argument_names": [
+      "Index",
+      "pEnable"
+    ]
+  },
+  {
+    "slot": 55,
+    "return_type": "HRESULT",
+    "name": "SetClipPlane",
+    "declarations": [
+      "DWORD index",
+      "const float *plane"
+    ],
+    "argument_names": [
+      "index",
+      "plane"
+    ]
+  },
+  {
+    "slot": 56,
+    "return_type": "HRESULT",
+    "name": "GetClipPlane",
+    "declarations": [
+      "DWORD Index",
+      "float* pPlane"
+    ],
+    "argument_names": [
+      "Index",
+      "pPlane"
+    ]
+  },
+  {
+    "slot": 57,
+    "return_type": "HRESULT",
+    "name": "SetRenderState",
+    "declarations": [
+      "D3DRENDERSTATETYPE State",
+      "DWORD Value"
+    ],
+    "argument_names": [
+      "State",
+      "Value"
+    ]
+  },
+  {
+    "slot": 58,
+    "return_type": "HRESULT",
+    "name": "GetRenderState",
+    "declarations": [
+      "D3DRENDERSTATETYPE State",
+      "DWORD* pValue"
+    ],
+    "argument_names": [
+      "State",
+      "pValue"
+    ]
+  },
+  {
+    "slot": 59,
+    "return_type": "HRESULT",
+    "name": "CreateStateBlock",
+    "declarations": [
+      "D3DSTATEBLOCKTYPE Type",
+      "IDirect3DStateBlock9** ppSB"
+    ],
+    "argument_names": [
+      "Type",
+      "ppSB"
+    ]
+  },
+  {
+    "slot": 60,
+    "return_type": "HRESULT",
+    "name": "BeginStateBlock",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 61,
+    "return_type": "HRESULT",
+    "name": "EndStateBlock",
+    "declarations": [
+      "IDirect3DStateBlock9** ppSB"
+    ],
+    "argument_names": [
+      "ppSB"
+    ]
+  },
+  {
+    "slot": 62,
+    "return_type": "HRESULT",
+    "name": "SetClipStatus",
+    "declarations": [
+      "const D3DCLIPSTATUS9 *clip_status"
+    ],
+    "argument_names": [
+      "clip_status"
+    ]
+  },
+  {
+    "slot": 63,
+    "return_type": "HRESULT",
+    "name": "GetClipStatus",
+    "declarations": [
+      "D3DCLIPSTATUS9* pClipStatus"
+    ],
+    "argument_names": [
+      "pClipStatus"
+    ]
+  },
+  {
+    "slot": 64,
+    "return_type": "HRESULT",
+    "name": "GetTexture",
+    "declarations": [
+      "DWORD Stage",
+      "IDirect3DBaseTexture9** ppTexture"
+    ],
+    "argument_names": [
+      "Stage",
+      "ppTexture"
+    ]
+  },
+  {
+    "slot": 65,
+    "return_type": "HRESULT",
+    "name": "SetTexture",
+    "declarations": [
+      "DWORD Stage",
+      "IDirect3DBaseTexture9* pTexture"
+    ],
+    "argument_names": [
+      "Stage",
+      "pTexture"
+    ]
+  },
+  {
+    "slot": 66,
+    "return_type": "HRESULT",
+    "name": "GetTextureStageState",
+    "declarations": [
+      "DWORD Stage",
+      "D3DTEXTURESTAGESTATETYPE Type",
+      "DWORD* pValue"
+    ],
+    "argument_names": [
+      "Stage",
+      "Type",
+      "pValue"
+    ]
+  },
+  {
+    "slot": 67,
+    "return_type": "HRESULT",
+    "name": "SetTextureStageState",
+    "declarations": [
+      "DWORD Stage",
+      "D3DTEXTURESTAGESTATETYPE Type",
+      "DWORD Value"
+    ],
+    "argument_names": [
+      "Stage",
+      "Type",
+      "Value"
+    ]
+  },
+  {
+    "slot": 68,
+    "return_type": "HRESULT",
+    "name": "GetSamplerState",
+    "declarations": [
+      "DWORD Sampler",
+      "D3DSAMPLERSTATETYPE Type",
+      "DWORD* pValue"
+    ],
+    "argument_names": [
+      "Sampler",
+      "Type",
+      "pValue"
+    ]
+  },
+  {
+    "slot": 69,
+    "return_type": "HRESULT",
+    "name": "SetSamplerState",
+    "declarations": [
+      "DWORD Sampler",
+      "D3DSAMPLERSTATETYPE Type",
+      "DWORD Value"
+    ],
+    "argument_names": [
+      "Sampler",
+      "Type",
+      "Value"
+    ]
+  },
+  {
+    "slot": 70,
+    "return_type": "HRESULT",
+    "name": "ValidateDevice",
+    "declarations": [
+      "DWORD* pNumPasses"
+    ],
+    "argument_names": [
+      "pNumPasses"
+    ]
+  },
+  {
+    "slot": 71,
+    "return_type": "HRESULT",
+    "name": "SetPaletteEntries",
+    "declarations": [
+      "UINT palette_idx",
+      "const PALETTEENTRY *entries"
+    ],
+    "argument_names": [
+      "palette_idx",
+      "entries"
+    ]
+  },
+  {
+    "slot": 72,
+    "return_type": "HRESULT",
+    "name": "GetPaletteEntries",
+    "declarations": [
+      "UINT PaletteNumber",
+      "PALETTEENTRY* pEntries"
+    ],
+    "argument_names": [
+      "PaletteNumber",
+      "pEntries"
+    ]
+  },
+  {
+    "slot": 73,
+    "return_type": "HRESULT",
+    "name": "SetCurrentTexturePalette",
+    "declarations": [
+      "UINT PaletteNumber"
+    ],
+    "argument_names": [
+      "PaletteNumber"
+    ]
+  },
+  {
+    "slot": 74,
+    "return_type": "HRESULT",
+    "name": "GetCurrentTexturePalette",
+    "declarations": [
+      "UINT *PaletteNumber"
+    ],
+    "argument_names": [
+      "PaletteNumber"
+    ]
+  },
+  {
+    "slot": 75,
+    "return_type": "HRESULT",
+    "name": "SetScissorRect",
+    "declarations": [
+      "const RECT *rect"
+    ],
+    "argument_names": [
+      "rect"
+    ]
+  },
+  {
+    "slot": 76,
+    "return_type": "HRESULT",
+    "name": "GetScissorRect",
+    "declarations": [
+      "RECT* pRect"
+    ],
+    "argument_names": [
+      "pRect"
+    ]
+  },
+  {
+    "slot": 77,
+    "return_type": "HRESULT",
+    "name": "SetSoftwareVertexProcessing",
+    "declarations": [
+      "WINBOOL bSoftware"
+    ],
+    "argument_names": [
+      "bSoftware"
+    ]
+  },
+  {
+    "slot": 78,
+    "return_type": "WINBOOL",
+    "name": "GetSoftwareVertexProcessing",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 79,
+    "return_type": "HRESULT",
+    "name": "SetNPatchMode",
+    "declarations": [
+      "float nSegments"
+    ],
+    "argument_names": [
+      "nSegments"
+    ]
+  },
+  {
+    "slot": 80,
+    "return_type": "float",
+    "name": "GetNPatchMode",
+    "declarations": [],
+    "argument_names": []
+  },
+  {
+    "slot": 81,
+    "return_type": "HRESULT",
+    "name": "DrawPrimitive",
+    "declarations": [
+      "D3DPRIMITIVETYPE PrimitiveType",
+      "UINT StartVertex",
+      "UINT PrimitiveCount"
+    ],
+    "argument_names": [
+      "PrimitiveType",
+      "StartVertex",
+      "PrimitiveCount"
+    ]
+  },
+  {
+    "slot": 82,
+    "return_type": "HRESULT",
+    "name": "DrawIndexedPrimitive",
+    "declarations": [
+      "D3DPRIMITIVETYPE arg0",
+      "INT BaseVertexIndex",
+      "UINT MinVertexIndex",
+      "UINT NumVertices",
+      "UINT startIndex",
+      "UINT primCount"
+    ],
+    "argument_names": [
+      "arg0",
+      "BaseVertexIndex",
+      "MinVertexIndex",
+      "NumVertices",
+      "startIndex",
+      "primCount"
+    ]
+  },
+  {
+    "slot": 83,
+    "return_type": "HRESULT",
+    "name": "DrawPrimitiveUP",
+    "declarations": [
+      "D3DPRIMITIVETYPE primitive_type",
+      "UINT primitive_count",
+      "const void *data",
+      "UINT stride"
+    ],
+    "argument_names": [
+      "primitive_type",
+      "primitive_count",
+      "data",
+      "stride"
+    ]
+  },
+  {
+    "slot": 84,
+    "return_type": "HRESULT",
+    "name": "DrawIndexedPrimitiveUP",
+    "declarations": [
+      "D3DPRIMITIVETYPE primitive_type",
+      "UINT min_vertex_idx",
+      "UINT vertex_count",
+      "UINT primitive_count",
+      "const void *index_data",
+      "D3DFORMAT index_format",
+      "const void *data",
+      "UINT stride"
+    ],
+    "argument_names": [
+      "primitive_type",
+      "min_vertex_idx",
+      "vertex_count",
+      "primitive_count",
+      "index_data",
+      "index_format",
+      "data",
+      "stride"
+    ]
+  },
+  {
+    "slot": 85,
+    "return_type": "HRESULT",
+    "name": "ProcessVertices",
+    "declarations": [
+      "UINT SrcStartIndex",
+      "UINT DestIndex",
+      "UINT VertexCount",
+      "IDirect3DVertexBuffer9* pDestBuffer",
+      "IDirect3DVertexDeclaration9* pVertexDecl",
+      "DWORD Flags"
+    ],
+    "argument_names": [
+      "SrcStartIndex",
+      "DestIndex",
+      "VertexCount",
+      "pDestBuffer",
+      "pVertexDecl",
+      "Flags"
+    ]
+  },
+  {
+    "slot": 86,
+    "return_type": "HRESULT",
+    "name": "CreateVertexDeclaration",
+    "declarations": [
+      "const D3DVERTEXELEMENT9 *elements",
+      "IDirect3DVertexDeclaration9 **declaration"
+    ],
+    "argument_names": [
+      "elements",
+      "declaration"
+    ]
+  },
+  {
+    "slot": 87,
+    "return_type": "HRESULT",
+    "name": "SetVertexDeclaration",
+    "declarations": [
+      "IDirect3DVertexDeclaration9* pDecl"
+    ],
+    "argument_names": [
+      "pDecl"
+    ]
+  },
+  {
+    "slot": 88,
+    "return_type": "HRESULT",
+    "name": "GetVertexDeclaration",
+    "declarations": [
+      "IDirect3DVertexDeclaration9** ppDecl"
+    ],
+    "argument_names": [
+      "ppDecl"
+    ]
+  },
+  {
+    "slot": 89,
+    "return_type": "HRESULT",
+    "name": "SetFVF",
+    "declarations": [
+      "DWORD FVF"
+    ],
+    "argument_names": [
+      "FVF"
+    ]
+  },
+  {
+    "slot": 90,
+    "return_type": "HRESULT",
+    "name": "GetFVF",
+    "declarations": [
+      "DWORD* pFVF"
+    ],
+    "argument_names": [
+      "pFVF"
+    ]
+  },
+  {
+    "slot": 91,
+    "return_type": "HRESULT",
+    "name": "CreateVertexShader",
+    "declarations": [
+      "const DWORD *byte_code",
+      "IDirect3DVertexShader9 **shader"
+    ],
+    "argument_names": [
+      "byte_code",
+      "shader"
+    ]
+  },
+  {
+    "slot": 92,
+    "return_type": "HRESULT",
+    "name": "SetVertexShader",
+    "declarations": [
+      "IDirect3DVertexShader9* pShader"
+    ],
+    "argument_names": [
+      "pShader"
+    ]
+  },
+  {
+    "slot": 93,
+    "return_type": "HRESULT",
+    "name": "GetVertexShader",
+    "declarations": [
+      "IDirect3DVertexShader9** ppShader"
+    ],
+    "argument_names": [
+      "ppShader"
+    ]
+  },
+  {
+    "slot": 94,
+    "return_type": "HRESULT",
+    "name": "SetVertexShaderConstantF",
+    "declarations": [
+      "UINT reg_idx",
+      "const float *data",
+      "UINT count"
+    ],
+    "argument_names": [
+      "reg_idx",
+      "data",
+      "count"
+    ]
+  },
+  {
+    "slot": 95,
+    "return_type": "HRESULT",
+    "name": "GetVertexShaderConstantF",
+    "declarations": [
+      "UINT StartRegister",
+      "float* pConstantData",
+      "UINT Vector4fCount"
+    ],
+    "argument_names": [
+      "StartRegister",
+      "pConstantData",
+      "Vector4fCount"
+    ]
+  },
+  {
+    "slot": 96,
+    "return_type": "HRESULT",
+    "name": "SetVertexShaderConstantI",
+    "declarations": [
+      "UINT reg_idx",
+      "const int *data",
+      "UINT count"
+    ],
+    "argument_names": [
+      "reg_idx",
+      "data",
+      "count"
+    ]
+  },
+  {
+    "slot": 97,
+    "return_type": "HRESULT",
+    "name": "GetVertexShaderConstantI",
+    "declarations": [
+      "UINT StartRegister",
+      "int* pConstantData",
+      "UINT Vector4iCount"
+    ],
+    "argument_names": [
+      "StartRegister",
+      "pConstantData",
+      "Vector4iCount"
+    ]
+  },
+  {
+    "slot": 98,
+    "return_type": "HRESULT",
+    "name": "SetVertexShaderConstantB",
+    "declarations": [
+      "UINT reg_idx",
+      "const WINBOOL *data",
+      "UINT count"
+    ],
+    "argument_names": [
+      "reg_idx",
+      "data",
+      "count"
+    ]
+  },
+  {
+    "slot": 99,
+    "return_type": "HRESULT",
+    "name": "GetVertexShaderConstantB",
+    "declarations": [
+      "UINT StartRegister",
+      "WINBOOL* pConstantData",
+      "UINT BoolCount"
+    ],
+    "argument_names": [
+      "StartRegister",
+      "pConstantData",
+      "BoolCount"
+    ]
+  },
+  {
+    "slot": 100,
+    "return_type": "HRESULT",
+    "name": "SetStreamSource",
+    "declarations": [
+      "UINT StreamNumber",
+      "IDirect3DVertexBuffer9* pStreamData",
+      "UINT OffsetInBytes",
+      "UINT Stride"
+    ],
+    "argument_names": [
+      "StreamNumber",
+      "pStreamData",
+      "OffsetInBytes",
+      "Stride"
+    ]
+  },
+  {
+    "slot": 101,
+    "return_type": "HRESULT",
+    "name": "GetStreamSource",
+    "declarations": [
+      "UINT StreamNumber",
+      "IDirect3DVertexBuffer9** ppStreamData",
+      "UINT* OffsetInBytes",
+      "UINT* pStride"
+    ],
+    "argument_names": [
+      "StreamNumber",
+      "ppStreamData",
+      "OffsetInBytes",
+      "pStride"
+    ]
+  },
+  {
+    "slot": 102,
+    "return_type": "HRESULT",
+    "name": "SetStreamSourceFreq",
+    "declarations": [
+      "UINT StreamNumber",
+      "UINT Divider"
+    ],
+    "argument_names": [
+      "StreamNumber",
+      "Divider"
+    ]
+  },
+  {
+    "slot": 103,
+    "return_type": "HRESULT",
+    "name": "GetStreamSourceFreq",
+    "declarations": [
+      "UINT StreamNumber",
+      "UINT* Divider"
+    ],
+    "argument_names": [
+      "StreamNumber",
+      "Divider"
+    ]
+  },
+  {
+    "slot": 104,
+    "return_type": "HRESULT",
+    "name": "SetIndices",
+    "declarations": [
+      "IDirect3DIndexBuffer9* pIndexData"
+    ],
+    "argument_names": [
+      "pIndexData"
+    ]
+  },
+  {
+    "slot": 105,
+    "return_type": "HRESULT",
+    "name": "GetIndices",
+    "declarations": [
+      "IDirect3DIndexBuffer9** ppIndexData"
+    ],
+    "argument_names": [
+      "ppIndexData"
+    ]
+  },
+  {
+    "slot": 106,
+    "return_type": "HRESULT",
+    "name": "CreatePixelShader",
+    "declarations": [
+      "const DWORD *byte_code",
+      "IDirect3DPixelShader9 **shader"
+    ],
+    "argument_names": [
+      "byte_code",
+      "shader"
+    ]
+  },
+  {
+    "slot": 107,
+    "return_type": "HRESULT",
+    "name": "SetPixelShader",
+    "declarations": [
+      "IDirect3DPixelShader9* pShader"
+    ],
+    "argument_names": [
+      "pShader"
+    ]
+  },
+  {
+    "slot": 108,
+    "return_type": "HRESULT",
+    "name": "GetPixelShader",
+    "declarations": [
+      "IDirect3DPixelShader9** ppShader"
+    ],
+    "argument_names": [
+      "ppShader"
+    ]
+  },
+  {
+    "slot": 109,
+    "return_type": "HRESULT",
+    "name": "SetPixelShaderConstantF",
+    "declarations": [
+      "UINT reg_idx",
+      "const float *data",
+      "UINT count"
+    ],
+    "argument_names": [
+      "reg_idx",
+      "data",
+      "count"
+    ]
+  },
+  {
+    "slot": 110,
+    "return_type": "HRESULT",
+    "name": "GetPixelShaderConstantF",
+    "declarations": [
+      "UINT StartRegister",
+      "float* pConstantData",
+      "UINT Vector4fCount"
+    ],
+    "argument_names": [
+      "StartRegister",
+      "pConstantData",
+      "Vector4fCount"
+    ]
+  },
+  {
+    "slot": 111,
+    "return_type": "HRESULT",
+    "name": "SetPixelShaderConstantI",
+    "declarations": [
+      "UINT reg_idx",
+      "const int *data",
+      "UINT count"
+    ],
+    "argument_names": [
+      "reg_idx",
+      "data",
+      "count"
+    ]
+  },
+  {
+    "slot": 112,
+    "return_type": "HRESULT",
+    "name": "GetPixelShaderConstantI",
+    "declarations": [
+      "UINT StartRegister",
+      "int* pConstantData",
+      "UINT Vector4iCount"
+    ],
+    "argument_names": [
+      "StartRegister",
+      "pConstantData",
+      "Vector4iCount"
+    ]
+  },
+  {
+    "slot": 113,
+    "return_type": "HRESULT",
+    "name": "SetPixelShaderConstantB",
+    "declarations": [
+      "UINT reg_idx",
+      "const WINBOOL *data",
+      "UINT count"
+    ],
+    "argument_names": [
+      "reg_idx",
+      "data",
+      "count"
+    ]
+  },
+  {
+    "slot": 114,
+    "return_type": "HRESULT",
+    "name": "GetPixelShaderConstantB",
+    "declarations": [
+      "UINT StartRegister",
+      "WINBOOL* pConstantData",
+      "UINT BoolCount"
+    ],
+    "argument_names": [
+      "StartRegister",
+      "pConstantData",
+      "BoolCount"
+    ]
+  },
+  {
+    "slot": 115,
+    "return_type": "HRESULT",
+    "name": "DrawRectPatch",
+    "declarations": [
+      "UINT handle",
+      "const float *segment_count",
+      "const D3DRECTPATCH_INFO *patch_info"
+    ],
+    "argument_names": [
+      "handle",
+      "segment_count",
+      "patch_info"
+    ]
+  },
+  {
+    "slot": 116,
+    "return_type": "HRESULT",
+    "name": "DrawTriPatch",
+    "declarations": [
+      "UINT handle",
+      "const float *segment_count",
+      "const D3DTRIPATCH_INFO *patch_info"
+    ],
+    "argument_names": [
+      "handle",
+      "segment_count",
+      "patch_info"
+    ]
+  },
+  {
+    "slot": 117,
+    "return_type": "HRESULT",
+    "name": "DeletePatch",
+    "declarations": [
+      "UINT Handle"
+    ],
+    "argument_names": [
+      "Handle"
+    ]
+  },
+  {
+    "slot": 118,
+    "return_type": "HRESULT",
+    "name": "CreateQuery",
+    "declarations": [
+      "D3DQUERYTYPE Type",
+      "IDirect3DQuery9** ppQuery"
+    ],
+    "argument_names": [
+      "Type",
+      "ppQuery"
+    ]
+  }
+]

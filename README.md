@@ -1,0 +1,261 @@
+# RF Offline + Painel GM
+
+Projeto para jogar **RF Online 2.2.3.2 Golden Age** localmente no Windows usando
+**GoMMO 0.8.2 com SQLite**, com um painel de administração dentro do jogo.
+Não é necessário instalar SQL Server ou MySQL.
+
+O repositório guarda os scripts de preparação/inicialização, o código do mod e
+uma DLL pronta para uso. O cliente do jogo e o pacote do emulador são externos.
+**O RF Online e o GoMMO pertencem aos respectivos autores.**
+
+## O que está incluído
+
+- Inicialização do servidor, portal local e launcher pelo mesmo atalho.
+- Preparação com download do servidor oficial e conferência SHA-256.
+- Tela cheia na resolução do monitor principal ao iniciar pelo atalho.
+- Painel GM desenhado no DirectX 9 do próprio cliente, inclusive em tela cheia.
+- Busca de itens por nome/código, filtro de raça e quantidade de 1 a 99.
+- Catálogo de **271 referências de itens**, além de comandos e atalhos de GM.
+- Atalhos para cura, imortalidade, golpe mortal, upgrades, nível, dinheiro e QG.
+- Confirmação para ações que alteram nível, saldo, missão ou localização.
+- **Delete** para abrir/fechar; a janela permanece visível após os comandos.
+
+O catálogo é uma seleção, não uma lista de todos os itens do RF.
+O servidor verifica a permissão da conta a cada comando: instalar a DLL não
+transforma uma conta comum em GM.
+
+## Requisitos
+
+- Windows de 64 bits, PowerShell 5.1 ou superior e conexão para o preparo inicial.
+- Cliente completo e compatível com **RF Online 2.2.3.2 Golden Age**.
+- Dependências gráficas/áudio legadas exigidas pelo seu cliente, incluindo DirectX 9.
+- Espaço para o cliente, servidor extraído e pacote de download, além do repositório.
+
+O cliente clássico é de 32 bits; o servidor desta distribuição é de 64 bits.
+O Imortalv3 AOP sozinho não corresponde ao cliente clássico validado aqui.
+Ter o mesmo nome de jogo não garante que um cliente seja compatível.
+
+## Instalação do zero
+
+```powershell
+git clone https://github.com/isaque-burgheri/RFOffline.git
+cd RFOffline
+```
+
+1. Copie **todos os arquivos do cliente compatível** para `cliente-nativo/`.
+   `RF_Online.bin` e `R3Engine.ini` devem ficar diretamente nessa pasta,
+   e não dentro de outra subpasta. Preserve todas as pastas de dados do jogo.
+2. Feche qualquer instância desta cópia do RF e abra **Preparar-RF.cmd**.
+   O script baixa o pacote oficial GoMMO 0.8.2 se necessário, verifica seu hash,
+   extrai o servidor, adiciona o launcher quando ausente e instala a DLL do painel.
+3. Na primeira instalação, abra **Iniciar-RF.cmd**. No GoMMO Manager, inicie os
+   serviços e siga o procedimento mostrado para reivindicar o administrador.
+   As instruções do próprio Manager têm prioridade sobre capturas/guias de outras versões.
+4. Cadastre sua conta local em [Criar conta](http://127.0.0.1:8080/account/).
+   Para usar os comandos, conceda a essa conta o nível GM adequado no painel
+   administrativo, conforme a [documentação GM do GoMMO](https://oldschoolops.com/docs/gm-accounts/).
+5. Abra **Jogar-RF.cmd**, entre no launcher com a conta **local** e jogue.
+   Após reiniciar o computador, use esse mesmo atalho: ele inicia os serviços necessários.
+
+Na primeira vez, o servidor cria/usa seus dados locais; uma clonagem não traz
+contas, senhas ou personagens de outra instalação. Não existe senha GM fixa neste projeto.
+O preparo não altera o antivírus, não abre portas no roteador e não concede GM automaticamente.
+
+### Usar um pacote do servidor já baixado
+
+```powershell
+.\Preparar-RF.ps1 -PacoteServidor 'C:\Downloads\rf2232-v0.8.2.zip'
+```
+
+A versão é fixada para evitar incompatibilidades. O pacote aceito tem SHA-256:
+
+```text
+6dbad6663bba63a08ed6e3300cd084e7edc272b9a2246544e7e8721b13ea1af8
+```
+
+Fonte: [distribuição oficial Golden Age](https://oldschoolops.com/games/rf/2232/).
+O servidor não é redistribuído neste Git. Sua disponibilidade depende do fornecedor.
+Depois de preparado, o jogo usa os serviços locais; não precisa baixar o servidor a cada partida.
+
+### Conferir os arquivos sem instalar
+
+```powershell
+.\Preparar-RF.ps1 -Verificar
+```
+
+Esse comando apenas lista os arquivos necessários e informa se estão presentes.
+Presença dos arquivos não comprova compatibilidade do cliente.
+
+## Como usar o mod de itens e comandos
+
+1. Entre com uma conta GM e carregue o personagem no mapa.
+2. Feche o chat do RF e pressione **Delete**.
+3. Na aba **Itens**, pesquise por parte do nome ou pelo código, escolha o item,
+   ajuste a quantidade e use o botão para criá-lo na mochila.
+4. Aguarde o envio terminar e confira a resposta no chat/inventário.
+
+O mod envia o comando `%* CODIGO QUANTIDADE` pelo chat do próprio jogo.
+A janela continua visível; os botões ficam bloqueados por aproximadamente um
+segundo durante a sequência de envio. Não digite nem movimente o personagem
+nesse intervalo. Ao perder o foco do RF, o envio é cancelado e o painel fecha.
+
+A aba **Atalhos** reúne ações frequentes. A aba **Comandos** permite consultar
+referências e preencher comandos com argumentos. Alguns comandos alternam
+ligado/desligado; confira o retorno do servidor para saber o estado atual.
+Alterações de nível/dinheiro não devem ser usadas como simples consulta.
+
+Há nove códigos sinalizados como inativos na base original de conteúdo.
+O aviso não garante que seja possível gerá-los; nomes/efeitos também podem
+variar conforme o cliente e os dados do servidor. A lista está compilada no mod:
+para alterar o catálogo, edite `gm-painel/catalogo/catalogo_itens.h` e recompile.
+
+### Ativar, atualizar ou desativar o painel
+
+Com o RF fechado:
+
+- **Ativar-Painel-GM.cmd** instala a DLL de `gm-painel/build/` no cliente.
+- **Desativar-Painel-GM.cmd** desativa a DLL reconhecida deste projeto.
+- Reinicie o jogo após qualquer atualização do mod.
+
+O painel usa `cliente-nativo/d3d9.dll`. Outros mods gráficos que utilizem esse
+mesmo arquivo podem entrar em conflito. O instalador preserva uma DLL anterior
+em `backups/` quando ela difere da DLL atual do painel.
+
+## Pastas e atalhos
+
+```text
+RFOffline/
+  Preparar-RF.cmd              preparação inicial
+  Jogar-RF.cmd                 iniciar serviços locais e jogar
+  Iniciar-RF.cmd               abrir o Manager ou portal
+  Abrir-Painel.cmd             abrir o portal local
+  Ativar-Painel-GM.cmd         instalar/atualizar o mod
+  Desativar-Painel-GM.cmd      desativar o mod
+  gm-painel/
+    src/                      código C++ do painel/proxy DirectX 9
+    catalogo/                 referências de itens e comandos
+    build/d3d9.dll            mod compilado, 32 bits
+    tests/                    ferramentas de teste
+    vendor/imgui-1.93.1/      Dear ImGui e sua licença
+  tests/                      teste isolado do preparo
+  cliente-nativo/              cliente externo, fora do Git
+  rf2232-v0.8.2/               servidor externo, fora do Git
+  downloads/                  pacotes temporários, fora do Git
+  backups/                    arquivos privados, fora do Git
+```
+
+Serviços usados nesta instalação:
+
+| Endereço/porta | Uso |
+| --- | --- |
+| `127.0.0.1:8080` | Portal, cadastro e administração |
+| TCP `27800` | Conexão do cliente ao jogo |
+| TCP `27801` | Autenticação do launcher |
+
+Os atalhos foram preparados para uso no próprio computador. Rede local,
+acesso pela internet e publicação de servidor exigem configuração e testes separados.
+Se um `launcher.ini` já existir, o preparo o preserva. Confira se ele aponta
+para `127.0.0.1`; o arquivo trazido de outro servidor pode apontar para outro endereço.
+Não compartilhe esse arquivo: ele pode guardar credenciais lembradas pelo launcher.
+
+## Manter e transferir seu progresso
+
+**Git guarda o projeto; o backup guarda suas contas e personagens.**
+Os bancos e configurações privados ficam fora do repositório por padrão.
+
+Para um backup simples:
+
+1. Saia do jogo e encerre normalmente os serviços pelo GoMMO Manager.
+2. Confirme que os processos deste servidor foram encerrados.
+3. Copie a pasta inteira `rf2232-v0.8.2/` para um local privado de backup.
+4. Para restaurar em outra instalação, use a mesma versão do servidor e mantenha
+   seus serviços desligados durante a restauração.
+
+Os bancos estão em `rf2232-v0.8.2/db/`, e as configurações em `settings/`.
+Não copie apenas os arquivos `.db` com o servidor ligado: pode haver dados
+recentes nos arquivos WAL. Não envie bancos/configurações privadas ao GitHub.
+Veja também [Backups do GoMMO](https://oldschoolops.com/docs/backups/).
+
+Uma nova instalação terá suas próprias contas. O limite original de três
+personagens por conta não foi ampliado por este projeto.
+
+## Compilar o painel
+
+Para usar a DLL pronta, não é necessário instalar compilador.
+Para modificar o código:
+
+1. Obtenha o [LLVM-MinGW 20261202 msvcrt x86_64](https://github.com/mstorsjo/llvm-mingw/releases/tag/20261202).
+2. Extraia em `gm-painel/vendor/llvm-mingw-20261202-msvcrt-x86_64/`.
+   Deve existir `bin/i686-w64-mingw32-clang++.exe` dentro dessa pasta.
+3. Execute:
+
+```powershell
+.\gm-painel\build.ps1
+```
+
+4. Feche o RF e execute `Ativar-Painel-GM.cmd`.
+
+A compilação gera a DLL de 32 bits e `gm-painel/build/Painel-Teste.exe`, um
+ambiente DirectX isolado. O compilador e o executável de teste ficam fora do Git.
+A DLL usa Dear ImGui e encaminha as chamadas gráficas para o DirectX do Windows.
+O executável original do jogo não é modificado pelo instalador do painel.
+
+## Testes e limites conhecidos
+
+- A instalação original foi jogada no cliente clássico Windows.
+- Na versão anterior do painel, `%help`, `%heal` e a criação de um item foram
+  aceitos pelo servidor e confirmados no chat do RF real.
+- A revisão com Delete e janela persistente foi compilada e instalada;
+  a validação dessa revisão dentro do RF ainda está pendente.
+- O preparo é testado de forma isolada, com pacote oficial e arquivos mínimos
+  de cliente fictício. Esse teste não inicia servidor nem jogo e não prova jogabilidade.
+- Em 13/12/2026, o teste isolado passou no Windows PowerShell: recusou cliente
+  ausente e pacote inválido, extraiu o pacote oficial, instalou launcher/mod,
+  gerou configuração local sem senha e preservou dados/configuração na reexecução.
+- Uma instalação completa, desde o clone até jogar em outro computador, ainda
+  precisa de validação. Não é prometida compatibilidade com qualquer cliente RF.
+
+Executável clássico usado na instalação validada, SHA-256:
+
+```text
+b14032812a1db3a7160ec346d2926da1daafffe580ec9bc7b3a2bf8de7ed61c6
+```
+
+Para executar o teste do preparo com o pacote já baixado:
+
+```powershell
+.\tests\Testar-Preparacao.ps1 -PacoteServidor 'C:\Downloads\rf2232-v0.8.2.zip'
+```
+
+## Problemas comuns
+
+| Sintoma | Verificação |
+| --- | --- |
+| Falta `RF_Online.bin` | Copie o cliente completo diretamente para `cliente-nativo/`. |
+| Login não abre o jogo | Confira a versão do cliente e se o launcher aponta para o servidor local. |
+| Portal não abre | Inicie os serviços e consulte `rf2232-v0.8.2/logs/`. |
+| Porta já está ocupada | Confira se outra instalação do servidor está aberta; não misture as cópias. |
+| Painel não aparece | Reabra o RF, pressione Delete e confira a DLL em `cliente-nativo/`. |
+| Comando é recusado | Confira o nível GM da conta e a resposta do servidor. |
+| Item não aparece | Confira o código, espaço na mochila e se o item está ativo nos dados do servidor. |
+| Hash do servidor difere | Não prossiga com outro pacote como se fosse a mesma versão. Consulte a fonte oficial. |
+
+Alertas do antivírus precisam ser avaliados individualmente: um alerta não
+comprova falso positivo. O projeto não desativa proteções automaticamente.
+
+## Publicação, créditos e licenças
+
+`.gitignore` usa uma lista de arquivos permitidos. Clientes, bancos, tokens,
+credenciais, logs, backups e downloads ficam excluídos. Não use `git add -f`
+para incluir arquivos privados. `Exportar-Projeto.ps1` prepara uma cópia separada
+com apenas os arquivos selecionados para publicação.
+
+- RF Online e seus assets: respectivos titulares; não incluídos neste repositório.
+- [GoMMO / Old School Ops](https://oldschoolops.com/): emulador e launcher externos.
+- [Dear ImGui](https://github.com/ocornut/imgui/tree/v1.93.1): licença MIT preservada
+  em `gm-painel/vendor/imgui-1.93.1/LICENSE.txt`.
+- LLVM-MinGW: ferramenta externa, com suas próprias licenças.
+
+Não foi escolhida uma licença geral para o código próprio. Publicar o repositório
+não altera os direitos dos componentes de terceiros nem concede uma licença geral
+sobre os arquivos do jogo.

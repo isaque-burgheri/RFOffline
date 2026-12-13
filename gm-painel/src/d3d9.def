@@ -1,0 +1,13 @@
+LIBRARY d3d9
+EXPORTS
+    Direct3DCreate9=PanelDirect3DCreate9@4
+    Direct3DCreate9Ex=PanelDirect3DCreate9Ex@8
+    Direct3DShaderValidatorCreate9=PanelShaderValidator@0
+    DebugSetMute=PanelDebugMute@0
+    D3DPERF_BeginEvent=PanelBeginEvent@8
+    D3DPERF_EndEvent=PanelEndEvent@0
+    D3DPERF_GetStatus=PanelGetStatus@0
+    D3DPERF_QueryRepeatFrame=PanelQueryRepeatFrame@0
+    D3DPERF_SetOptions=PanelSetOptions@4
+    D3DPERF_SetMarker=PanelSetMarker@8
+    D3DPERF_SetRegion=PanelSetRegion@8
