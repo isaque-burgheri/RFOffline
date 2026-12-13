@@ -43,6 +43,12 @@
 !/gm-painel/catalogo/gerar_equipamentos_accretia.py
 !/gm-painel/catalogo/equipamentos_accretia.h
 !/gm-painel/catalogo/equipamentos_accretia_verificados.json
+!/gm-painel/catalogo/gerar_bellato_cora.py
+!/gm-painel/catalogo/bellato_cora.h
+!/gm-painel/catalogo/bellato_cora_verificados.json
+!/gm-painel/catalogo/gerar_monstros.py
+!/gm-painel/catalogo/monstros_gm.h
+!/gm-painel/catalogo/monstros_verificados.json
 !/gm-painel/build/
 /gm-painel/build/*
 !/gm-painel/build/d3d9.dll

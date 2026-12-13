@@ -20,7 +20,9 @@ uma DLL pronta para uso. O cliente do jogo e o pacote do emulador são externos.
 - Aba **Upgrades**: 14 talics, 16 gemas, 7 pacotes que contêm gemas nas saídas
   cadastradas e o aprimorador. A quantidade é ajustável.
 - Aba **Builds**: oito classes de Accretia e sete combinações de joias.
-  Bellato e Cora aparecem como “em breve”.
+  Também inclui 11 perfis Bellato e 10 Cora, com armaduras, armas e joias locais.
+- Aba **Monstros**: 1.302 códigos únicos, favoritos para testes, filtros de bosses
+  e monstros comuns, com confirmação antes de invocar.
 - Atalhos para cura, imortalidade, golpe mortal, upgrades, nível, dinheiro e QG.
 - Confirmação para ações que alteram nível, saldo, missão ou localização.
 - **Delete** para abrir/fechar; a janela permanece visível após os comandos.
@@ -148,8 +150,7 @@ de gemas encontrados. O botão de upgrade garantido envia `%godhand` e alterna o
 
 Dentro de Builds, selecione **Accretia → Striker → Equipamentos** para testar
 armaduras, armas e acessórios de combate. A subaba **Joias** preserva as
-combinações anteriores. **As oito classes de Accretia possuem equipamentos**;
-Bellato e Cora continuam como “em breve”.
+combinações anteriores. **As três raças possuem equipamentos e joias por classe**.
 
 O catálogo de recomendações reúne **103 entradas únicas**, sendo **101 ativas**
 e duas torres apenas para consulta. São **12 sets completos** nas três linhas:
@@ -246,6 +247,72 @@ Para reconferir os acessórios e gerar o cabeçalho das recomendações:
 
 ```powershell
 python .\gm-painel\catalogo\gerar_recomendacoes.py
+.\gm-painel\build.ps1
+```
+
+### Bellato e Cora
+
+Em **Builds**, selecione a raça, a classe e a subaba **Equipamentos** ou **Joias**.
+Bellato inclui Berserker, Armsman, Shield Miller, Hidden Soldier, Sentinel,
+Infiltrator, Wizard, Astraler, Holy Chandra, Armor Rider e Metal Smith.
+Cora inclui Templar, Guardian, Black Knight, Adventurer, Stealer, Assassin,
+Warlock, Dark Priest, Grazier e Artist. Os nomes servem para consulta manual;
+o mod não muda a classe do personagem.
+
+Foram verificadas **166 entradas de equipamento** para essas duas raças,
+incluindo **24 sets completos de cinco peças** e **16 joias HDH**. Cada classe
+filtra as quatro variantes da linha Warrior, Ranger ou Force correspondente.
+Nomes locais dos Ancient: Palmas em Bellato e KnightWalker em Cora.
+Archon está identificado como nível 50; Strength Intense C 55 não é Archon.
+Os códigos da tabela externa foram confrontados com nomes, raça, PT e ativação
+dos itens. Não se geraram códigos somente trocando a letra da raça.
+
+As joias têm seis opções: ataque/defesa, precisão, esquiva, híbrida,
+alternativa de tanque HDH e vampirismo. Os efeitos individuais são locais;
+totais de conjunto não são calculados. Para o bracelete 30/30 não confirmado,
+o painel identifica explicitamente que usa uma alternativa HDH e não atribui
+a ela os bônus do bracelete da tabela externa.
+
+Arcos usam a munição CD verificada e Gatlings usam FG, compatíveis com C/G
+das armas selecionadas. Escudos só combinam com armas de uma mão.
+Os equipamentos de Armor Rider afetam o piloto fora do MAU; os botões não
+registram robôs nem concedem Animus ao Grazier. Esses sistemas dependem de
+seus próprios requisitos e não foram prometidos como implementados pelo mod.
+
+Para reconferir a base local e gerar o cabeçalho:
+
+```powershell
+python .\gm-painel\catalogo\gerar_bellato_cora.py
+.\gm-painel\build.ps1
+```
+
+### Monstros e Pit Bosses para testes
+
+A aba **Monstros** lê o catálogo gerado de `monstercharacter` e suas traduções:
+**1.302 códigos únicos**, dos quais **262 têm grau Boss**. Busca por nome em
+português/inglês ou código, com filtros e favoritos para os alvos da lista enviada.
+Mostra o nível e HP base; presença na tabela não prova funcionamento da IA ou drops.
+
+Selecione um alvo, ajuste a quantidade e clique em **Invocar selecionado**.
+O painel mostra uma confirmação com o comando antes de enviar
+`%moncall CODIGO QUANTIDADE`. O comando foi conferido na
+[documentação GoMMO](https://oldschoolops.com/docs/games/rf/gm-commands/) e na ajuda
+embutida no servidor local. Exige a permissão GM correspondente (documentada como GM2).
+O painel limita bosses a **uma unidade** e demais monstros a **1–10**.
+Use uma área apropriada: a invocação ocorre ao redor do personagem.
+
+Há **155 registros bloqueados** por ambiguidade ou filtro conservador por nome
+(guardas, HSK e possíveis atores especiais). O filtro pode reter um mob normal
+com “Guard” no nome; não afirma que todos os bloqueados são atores de sistema.
+Eles permanecem disponíveis para consulta. Não há botão de remoção global.
+
+Correção da lista enviada: Blink é `0AC07`, não `0A207`, nesta base.
+Atalhos de teste: `%heal`, `%neverdie`, `%matchless`, `%beggar`.
+Os modos alternam ao repetir o comando. `%fullmiracle` e `%no ...` não são os
+nomes usados por esta versão. Nenhum monstro foi invocado durante a implementação.
+
+```powershell
+python .\gm-painel\catalogo\gerar_monstros.py
 .\gm-painel\build.ps1
 ```
 
@@ -354,6 +421,11 @@ O executável original do jogo não é modificado pelo instalador do painel.
   O host DirectX mostrou a troca entre Striker, Assaulter, Dementer e Battle Leader,
   com linhas de armadura distintas e seções de escudo/suporte para especialistas.
   Equipar e usar cada opção dentro do RF real continua pendente de teste.
+- Bellato/Cora: gerador validou os 21 perfis, 24 sets completos, raça/PT,
+  ativação, 16 joias e munições. Monstros: 1.302 códigos únicos conferidos,
+  limites e bloqueios revisados. O build integrado inicializou no host DirectX.
+  Nenhum monstro foi invocado; o uso desses novos equipamentos e invocações no
+  RF real ainda precisa de teste. Nenhum banco de jogadores foi acessado pelos geradores.
 - O preparo é testado de forma isolada, com pacote oficial e arquivos mínimos
   de cliente fictício. Esse teste não inicia servidor nem jogo e não prova jogabilidade.
 - Em 13/12/2026, o teste isolado passou no Windows PowerShell: recusou cliente

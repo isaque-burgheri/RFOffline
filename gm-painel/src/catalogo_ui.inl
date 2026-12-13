@@ -215,11 +215,12 @@ static void ClassEquipment(int characterClass) {
     if(ImGui::CollapsingHeader("Jetpack e capa de GM")) ClassGearList(4,characterClass);
     ImGui::TextWrapped("Para talics, gemas, aprimorador e modo GM de upgrade, use a aba Upgrades. Gerar a arma não aplica +7 automaticamente.");
 }
+#include "bellato_cora_ui.inl"
 static void Recommendations() {
     static int race=0, characterClass=0, build=0;
-    const char* races[]={"Accretia","Bellato — em breve","Cora — em breve"};
+    const char* races[]={"Accretia","Bellato","Cora"};
     ImGui::SetNextItemWidth(250); ImGui::Combo("Raça",&race,races,3);
-    if(race) { ImGui::TextWrapped("Recomendações desta raça em breve."); return; }
+    if(race) { OtherRaceRecommendations(race); return; }
     if(ImGui::BeginCombo("Classe",rf_builds::kClasses[characterClass].name)) {
         for(int i=0;i<rf_builds::kClassCount;i++) if(ImGui::Selectable(rf_builds::kClasses[i].name,i==characterClass)) {
             characterClass=i; build=rf_builds::kClasses[i].defaultBuild;

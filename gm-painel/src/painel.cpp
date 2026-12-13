@@ -20,6 +20,8 @@
 #include "../catalogo/itens_inativos.h"
 #include "../catalogo/recomendacoes_accretia.h"
 #include "../catalogo/equipamentos_accretia.h"
+#include "../catalogo/bellato_cora.h"
+#include "../catalogo/monstros_gm.h"
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
 static HMODULE systemD3D;
@@ -270,6 +272,7 @@ static void LegacyItems() {
     } else ImGui::TextWrapped("Selecione um item da lista. Armas e armaduras criadas podem precisar de reparo.");
 }
 #include "catalogo_ui.inl"
+#include "monstros_ui.inl"
 static void Commands() {
     ImGui::SetNextItemWidth(-1); ImGui::InputTextWithHint("##cmdsearch","Buscar comando...",searchCommands,sizeof(searchCommands));
     ImGui::TextWrapped("Lista Old School Ops do seu HTML. Comandos com argumentos abrem o campo para completar antes de enviar.");
@@ -309,6 +312,7 @@ static void Draw() {
             if(ImGui::BeginTabItem("Itens")) { Items(); ImGui::EndTabItem(); }
             if(ImGui::BeginTabItem("Upgrades")) { Upgrades(); ImGui::EndTabItem(); }
             if(ImGui::BeginTabItem("Builds")) { Recommendations(); ImGui::EndTabItem(); }
+            if(ImGui::BeginTabItem("Monstros")) { Monsters(); ImGui::EndTabItem(); }
             if(ImGui::BeginTabItem("Comandos")) { Commands(); ImGui::EndTabItem(); }
             ImGui::EndTabBar();
         }
@@ -316,7 +320,9 @@ static void Draw() {
         if(!confirmation.empty()) { ImGui::OpenPopup("Confirmar comando"); }
         if(ImGui::BeginPopupModal("Confirmar comando",nullptr,ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::Text("Executar: %s",confirmation.c_str());
-            ImGui::TextUnformatted("Pode alterar o personagem, saldo, missão ou localização.");
+            if(confirmation.rfind("%moncall ",0)==0)
+                ImGui::TextUnformatted("Invoca inimigos ao redor do personagem. Confira a área e a quantidade.");
+            else ImGui::TextUnformatted("Pode alterar o personagem, saldo, missão ou localização.");
             if(ImGui::Button("Executar",ImVec2(150,32))) { auto cmd=confirmation; confirmation.clear(); ImGui::CloseCurrentPopup(); Queue(cmd); }
             ImGui::SameLine(); if(ImGui::Button("Cancelar",ImVec2(150,32))) { confirmation.clear(); ImGui::CloseCurrentPopup(); }
             ImGui::EndPopup();
