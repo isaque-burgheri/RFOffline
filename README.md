@@ -31,6 +31,10 @@ transforma uma conta comum em GM.
 - Dependências gráficas/áudio legadas exigidas pelo seu cliente, incluindo DirectX 9.
 - Espaço para o cliente, servidor extraído e pacote de download, além do repositório.
 
+Prefira uma pasta curta, como `D:\Jogos\RFOffline`: o cliente antigo e ferramentas
+do Windows podem ter limitações com caminhos muito longos. A preparação extrai
+o ZIP numa pasta temporária curta e depois copia o servidor para o projeto.
+
 O cliente clássico é de 32 bits; o servidor desta distribuição é de 64 bits.
 O Imortalv3 AOP sozinho não corresponde ao cliente clássico validado aqui.
 Ter o mesmo nome de jogo não garante que um cliente seja compatível.

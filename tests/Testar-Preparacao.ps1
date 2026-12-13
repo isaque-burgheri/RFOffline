@@ -2,7 +2,7 @@ param([Parameter(Mandatory=$true)][string]$PacoteServidor)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $archive = (Resolve-Path -LiteralPath $PacoteServidor).Path
-$fixture = Join-Path $root ('downloads\teste-preparacao-' + [guid]::NewGuid().ToString('N'))
+$fixture = Join-Path ([IO.Path]::GetTempPath()) ('rf-test-' + [guid]::NewGuid().ToString('N').Substring(0,12))
 New-Item -ItemType Directory -Path $fixture | Out-Null
 foreach ($relative in @('Preparar-RF.ps1','Gerenciar-Painel-GM.ps1','gm-painel\build\d3d9.dll')) {
     $target = Join-Path $fixture $relative

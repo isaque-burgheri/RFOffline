@@ -43,7 +43,9 @@ if (-not (Test-Path -LiteralPath $serverRoot)) {
     if ((Get-FileHash -LiteralPath $PacoteServidor -Algorithm SHA256).Hash -ne $expected) {
         throw 'O SHA-256 do pacote difere da versao fixada. Nada foi instalado.'
     }
-    $staging = Join-Path $downloadRoot ('extracao-' + [guid]::NewGuid().ToString('N'))
+    # Keep extraction paths short for Windows PowerShell 5.1 / legacy ZIP APIs.
+    $tempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
+    $staging = Join-Path $tempRoot ('rf-' + [guid]::NewGuid().ToString('N').Substring(0,12))
     Expand-Archive -LiteralPath $PacoteServidor -DestinationPath $staging
     $candidates = @($staging) + @(Get-ChildItem -LiteralPath $staging -Directory | ForEach-Object FullName)
     $release = @($candidates | Where-Object {
@@ -52,7 +54,13 @@ if (-not (Test-Path -LiteralPath $serverRoot)) {
         (Test-Path -LiteralPath (Join-Path $_ 'client\rflauncher.exe'))
     })
     if ($release.Count -ne 1) { throw 'Estrutura inesperada no pacote. Extracao preservada para inspecao.' }
-    Move-Item -LiteralPath $release[0] -Destination $serverRoot
+    Copy-Item -LiteralPath $release[0] -Destination $serverRoot -Recurse
+    $resolvedStaging = [IO.Path]::GetFullPath($staging)
+    $safeTempRoot = $tempRoot.TrimEnd('\') + '\'
+    if ($resolvedStaging.StartsWith($safeTempRoot, [StringComparison]::OrdinalIgnoreCase) -and
+        (Split-Path $resolvedStaging -Leaf) -match '^rf-[0-9a-f]{12}$') {
+        Remove-Item -LiteralPath $resolvedStaging -Recurse -Force
+    }
     Write-Host 'Servidor instalado. Na primeira vez, use Iniciar-RF.cmd e siga o GoMMO Manager para configurar o administrador.'
 } else {
     Write-Host 'Servidor existente preservado, incluindo configuracoes e progresso.'
