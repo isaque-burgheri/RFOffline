@@ -1,0 +1,241 @@
+{
+  "game_version": "2.2.3.2",
+  "items": [
+    {
+      "code": "iaahs05",
+      "name": "Giant Mutant's Necklace(5)(Accretia)",
+      "effects": "30% ataque / 30% defesa",
+      "table": "amuletitem",
+      "race": "00001",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          7,
+          0.30000001192092896
+        ]
+      ]
+    },
+    {
+      "code": "iaahd05",
+      "name": "Flame Predator's Necklace(5)(Accretia)",
+      "effects": "30% ataque / 25 precisão",
+      "table": "amuletitem",
+      "race": "00001",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          3,
+          25.0
+        ]
+      ]
+    },
+    {
+      "code": "iaaht05",
+      "name": "Stormknife Claw's Necklace(5)(Accretia)",
+      "effects": "30% ataque / 25 esquiva",
+      "table": "amuletitem",
+      "race": "00001",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          4,
+          25.0
+        ]
+      ]
+    },
+    {
+      "code": "iaahb05",
+      "name": "Vampiric Butcher's Necklace(5)(Accretia)",
+      "effects": "30% ataque / 5% vampirismo",
+      "table": "amuletitem",
+      "race": "00001",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          17,
+          0.05000000074505806
+        ]
+      ]
+    },
+    {
+      "code": "iiahh05",
+      "name": "DarkFog Master's Ring(5)(Accretia)",
+      "effects": "30% ataque / 30% defesa",
+      "table": "ringitem",
+      "race": "00001",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          7,
+          0.30000001192092896
+        ]
+      ]
+    },
+    {
+      "code": "iiahg05",
+      "name": "Infinite Memory's Ring(5)(Accretia)",
+      "effects": "30% ataque / 25 precisão",
+      "table": "ringitem",
+      "race": "00001",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          3,
+          25.0
+        ]
+      ]
+    },
+    {
+      "code": "iiahb05",
+      "name": "Hora BaalHamon's Ring(5)(Accretia)",
+      "effects": "30% ataque / 25 esquiva",
+      "table": "ringitem",
+      "race": "00001",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          4,
+          25.0
+        ]
+      ]
+    },
+    {
+      "code": "iiahq05",
+      "name": "DarkHall Queen's Ring(5)(Accretia)",
+      "effects": "30% ataque / 5% vampirismo",
+      "table": "ringitem",
+      "race": "00001",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          17,
+          0.05000000074505806
+        ]
+      ]
+    },
+    {
+      "code": "iadgn02",
+      "name": "BlackBlood Brother's Leash",
+      "effects": "30% ataque / 30% defesa / 10% vampirismo",
+      "table": "amuletitem",
+      "race": "11111",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          7,
+          0.30000001192092896
+        ],
+        [
+          17,
+          0.10000000149011612
+        ]
+      ]
+    },
+    {
+      "code": "iiaev01",
+      "name": "Winner's BraceletB",
+      "effects": "30% ataque / 30% defesa",
+      "table": "ringitem",
+      "race": "00001",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          7,
+          0.30000001192092896
+        ]
+      ]
+    },
+    {
+      "code": "iidgn01",
+      "name": "Dagnu's Ring",
+      "effects": "30% ataque / 10% defesa / efeito 5: 0.05",
+      "table": "ringitem",
+      "race": "11111",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.30000001192092896
+        ],
+        [
+          7,
+          0.10000000149011612
+        ],
+        [
+          5,
+          0.05000000074505806
+        ]
+      ]
+    },
+    {
+      "code": "iidgn02",
+      "name": "Dagan's Ring",
+      "effects": "10% ataque / 10% defesa / efeito 5: 0.2",
+      "table": "ringitem",
+      "race": "11111",
+      "active": true,
+      "raw_effects": [
+        [
+          6,
+          0.10000000149011612
+        ],
+        [
+          7,
+          0.10000000149011612
+        ],
+        [
+          5,
+          0.20000000298023224
+        ]
+      ]
+    }
+  ],
+  "build_count": 7,
+  "class_count": 8,
+  "totals_verified": false,
+  "sources": [
+    "User-provided class table",
+    "https://sites.google.com/view/rfknowledgebase/faq/accessory-builds",
+    "https://rfdatabase.net/accessories/elemental-hora-dark-hall-hdh"
+  ]
+}

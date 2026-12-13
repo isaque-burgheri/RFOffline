@@ -1,0 +1,174 @@
+struct CatalogItem {
+    std::string code, name, english, category, search, note;
+    int race=0, level=0, upgrade=0;
+    bool active=false;
+};
+static std::vector<CatalogItem> fullCatalog;
+static std::vector<std::string> catalogCategories={"Todas as categorias"};
+static bool catalogLoaded=false;
+static int catalogActive=0;
+static void LoadCatalog() {
+    if(catalogLoaded) return;
+    catalogLoaded=true;
+    std::ifstream file("gm-catalogo.tsv",std::ios::binary);
+    std::string line;
+    if(!std::getline(file,line) || line.rfind("# RFOffline item catalog v1:",0)!=0) return;
+    while(std::getline(file,line) && fullCatalog.size()<200000) {
+        if(line.size()>8192) continue;
+        if(!line.empty() && line.back()=='\r') line.pop_back();
+        std::vector<std::string> fields;
+        size_t start=0, end;
+        while((end=line.find('\t',start))!=std::string::npos) { fields.push_back(line.substr(start,end-start)); start=end+1; }
+        fields.push_back(line.substr(start));
+        if(fields.size()!=10 || fields[0].empty() || fields[0].size()>32) continue;
+        bool valid=true;
+        for(unsigned char c:fields[0]) if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9'))) valid=false;
+        if(!valid) continue;
+        CatalogItem item;
+        item.code=fields[0]; item.name=fields[1]; item.english=fields[2]; item.category=fields[3];
+        item.race=atoi(fields[4].c_str()); item.active=fields[5]=="1"; item.level=atoi(fields[6].c_str());
+        item.upgrade=atoi(fields[7].c_str()); item.search=fields[8]; item.note=fields[9];
+        if(std::find(catalogCategories.begin(),catalogCategories.end(),item.category)==catalogCategories.end())
+            catalogCategories.push_back(item.category);
+        if(item.active) ++catalogActive;
+        fullCatalog.push_back(std::move(item));
+    }
+    Log("Catálogo completo carregado do arquivo local.");
+}
+static std::string FoldSearch(const char* value) {
+    int n=MultiByteToWideChar(CP_UTF8,0,value,-1,nullptr,0);
+    if(n<=0) return {};
+    std::vector<wchar_t> wide(n);
+    MultiByteToWideChar(CP_UTF8,0,value,-1,wide.data(),n);
+    std::string result;
+    for(wchar_t c:wide) {
+        if(c>=0x00C0 && c<=0x00DE && c!=0x00D7) c+=32;
+        c=static_cast<wchar_t>(towlower(c));
+        if(c==0) break;
+        if(c>=L'à'&&c<=L'å') c=L'a';
+        else if(c>=L'è'&&c<=L'ë') c=L'e';
+        else if(c>=L'ì'&&c<=L'ï') c=L'i';
+        else if(c>=L'ò'&&c<=L'ö') c=L'o';
+        else if(c>=L'ù'&&c<=L'ü') c=L'u';
+        else if(c==L'ç') c=L'c'; else if(c==L'ñ') c=L'n';
+        if(c<128) result.push_back(static_cast<char>(c));
+    }
+    return result;
+}
+struct CatalogView {
+    char query[128]={};
+    int race=0, category=0, group=0, selected=-1;
+    bool onlyActive=true;
+    std::string previous;
+    std::vector<int> matches;
+};
+static CatalogView itemView, upgradeView;
+static void CatalogList(CatalogView& view,bool upgrades) {
+    LoadCatalog();
+    if(fullCatalog.empty()) {
+        ImGui::TextWrapped("Catálogo completo ausente. Feche o RF e execute Ativar-Painel-GM.cmd para instalar gm-catalogo.tsv.");
+        if(!upgrades) LegacyItems();
+        return;
+    }
+    ImGui::SetNextItemWidth(-1);
+    ImGui::InputTextWithHint("##search","Buscar em português, inglês ou pelo código...",view.query,sizeof(view.query));
+    if(upgrades) {
+        const char* groups[]={"Todos os upgrades","Talics / Tálicas","Gemas avulsas","Pacotes de gemas","Aprimorador"};
+        ImGui::SetNextItemWidth(240); ImGui::Combo("Grupo",&view.group,groups,5);
+    } else {
+        if(ImGui::BeginCombo("Categoria",catalogCategories[view.category].c_str())) {
+            for(size_t i=0;i<catalogCategories.size();i++)
+                if(ImGui::Selectable(catalogCategories[i].c_str(),view.category==static_cast<int>(i))) view.category=static_cast<int>(i);
+            ImGui::EndCombo();
+        }
+        const char* races[]={"Todas","Accretia","Bellato","Cora"};
+        ImGui::SetNextItemWidth(150); ImGui::Combo("Raça",&view.race,races,4);
+    }
+    ImGui::Checkbox("Somente ativos",&view.onlyActive);
+    ImGui::SameLine(); ImGui::SetNextItemWidth(100); ImGui::InputInt("Quantidade",&quantity);
+    quantity=std::clamp(quantity,1,99);
+    std::string query=FoldSearch(view.query);
+    std::string key=query+"|"+std::to_string(view.race)+"|"+std::to_string(view.category)+"|"+std::to_string(view.group)+"|"+std::to_string(view.onlyActive);
+    if(view.previous!=key) {
+        view.previous=key; view.matches.clear(); view.selected=-1;
+        for(size_t i=0;i<fullCatalog.size();i++) {
+            const auto& item=fullCatalog[i];
+            if(view.onlyActive && !item.active) continue;
+            if(upgrades && (!item.upgrade || (view.group && item.upgrade!=view.group))) continue;
+            if(!upgrades && view.category && item.category!=catalogCategories[view.category]) continue;
+            if(!upgrades && view.race && !(item.race & (1<<(view.race-1)))) continue;
+            if(!query.empty() && item.search.find(query)==std::string::npos) continue;
+            view.matches.push_back(static_cast<int>(i));
+        }
+    }
+    ImGui::TextDisabled("%d resultados | %d códigos locais (%d ativos)",static_cast<int>(view.matches.size()),static_cast<int>(fullCatalog.size()),catalogActive);
+    float height=std::max(100.0f,ImGui::GetContentRegionAvail().y-160);
+    if(ImGui::BeginTable("fullitems",3,ImGuiTableFlags_ScrollY|ImGuiTableFlags_RowBg|ImGuiTableFlags_BordersInnerH,ImVec2(0,height))) {
+        ImGui::TableSetupColumn("Nome",ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("Código",ImGuiTableColumnFlags_WidthFixed,105);
+        ImGui::TableSetupColumn("Categoria",ImGuiTableColumnFlags_WidthFixed,145);
+        ImGui::TableSetupScrollFreeze(0,1); ImGui::TableHeadersRow();
+        ImGuiListClipper clipper; clipper.Begin(static_cast<int>(view.matches.size()));
+        while(clipper.Step()) for(int row=clipper.DisplayStart;row<clipper.DisplayEnd;row++) {
+            int index=view.matches[row]; const auto& item=fullCatalog[index];
+            ImGui::PushID(index); ImGui::TableNextRow(); ImGui::TableNextColumn();
+            if(ImGui::Selectable(item.name.c_str(),view.selected==index,ImGuiSelectableFlags_SpanAllColumns)) view.selected=index;
+            if(ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s\n%s",item.english.c_str(),item.active?"Ativo na base":"Inativo ou código ambíguo; criação bloqueada",item.note.c_str());
+            ImGui::TableNextColumn(); ImGui::TextUnformatted(item.code.c_str());
+            ImGui::TableNextColumn(); ImGui::TextUnformatted(item.category.c_str()); ImGui::PopID();
+        }
+        ImGui::EndTable();
+    }
+    if(view.selected>=0) {
+        const auto& item=fullCatalog[view.selected];
+        ImGui::TextWrapped("%s — %s | nível %d",item.name.c_str(),item.english.c_str(),item.level);
+        if(!item.note.empty()) ImGui::TextWrapped("%s",item.note.c_str());
+        if(!item.active) ImGui::TextWrapped("Criação bloqueada: item inativo ou código duplicado na base.");
+        ImGui::BeginDisabled(!item.active);
+        if(ImGui::Button("Criar item na mochila",ImVec2(-1,34))) Queue("%* "+item.code+" "+std::to_string(quantity));
+        ImGui::EndDisabled();
+    } else ImGui::TextWrapped("Selecione um item. Dados locais não garantem que todos os sistemas do item estejam implementados.");
+}
+static void Items() { CatalogList(itemView,false); }
+static void Upgrades() {
+    ImGui::TextWrapped("Talics, 16 gemas e pacotes com gemas nas saídas da base local. Pacotes podem sortear conteúdos; não são um kit garantido.");
+    if(ImGui::Button("Alternar upgrade garantido (GM)")) Queue("%godhand");
+    CatalogList(upgradeView,true);
+}
+static void AccessoryButton(int index,const char* part) {
+    const auto& item=rf_builds::kAccessories[index];
+    ImGui::PushID(index);
+    ImGui::TextWrapped("2x %s: %s",part,item.name);
+    ImGui::TextWrapped("Código: %s | Por peça: %s",item.code,item.effects);
+    if(ImGui::Button((std::string("Gerar 2 ")+part).c_str(),ImVec2(-1,32))) Queue("%* "+std::string(item.code)+" 2");
+    ImGui::PopID();
+}
+static void Recommendations() {
+    static int race=0, characterClass=0, build=0;
+    const char* races[]={"Accretia","Bellato — em breve","Cora — em breve"};
+    ImGui::SetNextItemWidth(250); ImGui::Combo("Raça",&race,races,3);
+    if(race) { ImGui::TextWrapped("Recomendações desta raça em breve."); return; }
+    if(ImGui::BeginCombo("Classe",rf_builds::kClasses[characterClass].name)) {
+        for(int i=0;i<rf_builds::kClassCount;i++) if(ImGui::Selectable(rf_builds::kClasses[i].name,i==characterClass)) {
+            characterClass=i; build=rf_builds::kClasses[i].defaultBuild;
+        }
+        ImGui::EndCombo();
+    }
+    ImGui::TextWrapped("Foco: %s. Escolha manual para consulta; não altera sua classe.",rf_builds::kClasses[characterClass].role);
+    if(ImGui::BeginCombo("Combinação",rf_builds::kBuilds[build].title)) {
+        for(int i=0;i<rf_builds::kBuildCount;i++) if(ImGui::Selectable(rf_builds::kBuilds[i].title,i==build)) build=i;
+        ImGui::EndCombo();
+    }
+    const auto& selected=rf_builds::kBuilds[build];
+    ImGui::TextWrapped("%s",selected.usage);
+    ImGui::Separator();
+    AccessoryButton(selected.amulet,"amuletos");
+    ImGui::Spacing(); AccessoryButton(selected.ring,"anéis");
+    ImGui::Separator();
+    ImGui::TextWrapped("Referência da lista: %s",selected.reference);
+    ImGui::TextWrapped("Bônus totais não confirmados neste servidor. Os códigos, nomes e efeitos por peça acima foram conferidos na base local; confira o resultado equipado.");
+    if(*selected.note) ImGui::TextWrapped("%s",selected.note);
+    if(ImGui::CollapsingHeader("Brothers: alternativas de anéis")) {
+        AccessoryButton(10,"anéis Dagnu"); AccessoryButton(11,"anéis Dagan");
+    }
+}

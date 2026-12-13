@@ -15,12 +15,20 @@ uma DLL pronta para uso. O cliente do jogo e o pacote do emulador são externos.
 - Tela cheia na resolução do monitor principal ao iniciar pelo atalho.
 - Painel GM desenhado no DirectX 9 do próprio cliente, inclusive em tela cheia.
 - Busca de itens por nome/código, filtro de raça e quantidade de 1 a 99.
-- Catálogo de **271 referências de itens**, além de comandos e atalhos de GM.
+- Catálogo extraído da base local: **56.524 códigos únicos**, com **50.457 ativos**.
+- Filtros de categoria, raça e ativação, com busca por nome português, inglês ou código.
+- Aba **Upgrades**: 14 talics, 16 gemas, 7 pacotes que contêm gemas nas saídas
+  cadastradas e o aprimorador. A quantidade é ajustável.
+- Aba **Builds**: oito classes de Accretia e sete combinações de joias.
+  Bellato e Cora aparecem como “em breve”.
 - Atalhos para cura, imortalidade, golpe mortal, upgrades, nível, dinheiro e QG.
 - Confirmação para ações que alteram nível, saldo, missão ou localização.
 - **Delete** para abrir/fechar; a janela permanece visível após os comandos.
 
-O catálogo é uma seleção, não uma lista de todos os itens do RF.
+O catálogo representa os códigos encontrados nas tabelas de itens desta base,
+não todas as versões de RF. Há 27 códigos duplicados/ambíguos: permanecem
+visíveis ao desmarcar “Somente ativos”, com criação bloqueada, assim como os inativos.
+Ativação na base não garante que todos os efeitos/sistemas sejam implementados pelo emulador.
 O servidor verifica a permissão da conta a cada comando: instalar a DLL não
 transforma uma conta comum em GM.
 
@@ -108,10 +116,57 @@ referências e preencher comandos com argumentos. Alguns comandos alternam
 ligado/desligado; confira o retorno do servidor para saber o estado atual.
 Alterações de nível/dinheiro não devem ser usadas como simples consulta.
 
-Há nove códigos sinalizados como inativos na base original de conteúdo.
-O aviso não garante que seja possível gerá-los; nomes/efeitos também podem
-variar conforme o cliente e os dados do servidor. A lista está compilada no mod:
-para alterar o catálogo, edite `gm-painel/catalogo/catalogo_itens.h` e recompile.
+O catálogo completo está em `gm-painel/catalogo/catalogo_completo.tsv`; o
+instalador o copia para `cliente-nativo/gm-catalogo.tsv`. Não é preciso acessar
+bancos durante o jogo. Se o arquivo faltar, a aba Itens avisa e usa a seleção
+antiga de 271 referências como alternativa.
+
+Para atualizar o catálogo a partir de `gamedata_rf2232.db`, com Python 3.9+:
+
+```powershell
+python .\gm-painel\catalogo\extrair_base_completa.py
+```
+
+O extrator usa somente leitura e não abre bancos de contas/personagens.
+O resumo das tabelas, contagens e ambiguidades fica em `base_completa_resumo.json`.
+Depois, feche o RF e execute `Ativar-Painel-GM.cmd` para copiar o novo arquivo.
+A busca filtra somente quando os campos mudam e desenha as linhas visíveis,
+para permitir navegar pela base inteira sem desenhar dezenas de milhares de linhas.
+
+### Upgrades
+
+Escolha Talics, Gemas avulsas, Pacotes de gemas ou Aprimorador no filtro Grupo.
+Selecione o item, ajuste a quantidade e clique em “Criar item na mochila”.
+Os pacotes foram identificados pelas saídas de `boxitemout`: eles podem sortear
+gemas, e não garantem um conjunto completo. O detalhe do pacote mostra os códigos
+de gemas encontrados. O botão de upgrade garantido envia `%godhand` e alterna o modo GM.
+
+### Builds de Accretia
+
+Selecione a classe e a combinação. Cada classe abre uma sugestão inicial, e
+você pode comparar as sete opções. Os botões geram dois amuletos ou dois anéis,
+separadamente; não equipam nem substituem seus itens atuais.
+
+Os códigos, nomes, raça, ativação e efeitos individuais de 12 acessórios foram
+conferidos na base local. Vários códigos da tabela enviada estavam incorretos:
+Flame Predator é `iaahd05`, Infinite Memory é `iiahg05`, Stormknife é `iaaht05`,
+Vampiric Butcher é `iaahb05`, BlackBlood Brother é `iadgn02`, Dagnu é `iidgn01`
+e Dagan é `iidgn02`. O bracelete 30/30 usa a alternativa local Winner's BraceletB
+(`iiaev01`); não se promete o bônus de velocidade indicado na tabela externa.
+
+Os totais sugeridos pelo usuário aparecem identificados como referência,
+**não como bônus calculados/confirmados neste servidor**. Isso evita atribuir
+ao conjunto números que podem depender de regras diferentes. As sugestões de
+classe são orientações manuais, não um cálculo automático de melhor equipamento.
+Referências consultadas: [Accessory Builds](https://sites.google.com/view/rfknowledgebase/faq/accessory-builds)
+e [HDH](https://rfdatabase.net/accessories/elemental-hora-dark-hall-hdh).
+
+Para reconferir os acessórios e gerar o cabeçalho das recomendações:
+
+```powershell
+python .\gm-painel\catalogo\gerar_recomendacoes.py
+.\gm-painel\build.ps1
+```
 
 ### Ativar, atualizar ou desativar o painel
 
@@ -137,7 +192,7 @@ RFOffline/
   Desativar-Painel-GM.cmd      desativar o mod
   gm-painel/
     src/                      código C++ do painel/proxy DirectX 9
-    catalogo/                 referências de itens e comandos
+    catalogo/                 catálogo completo, extratores e builds de Accretia
     build/d3d9.dll            mod compilado, 32 bits
     tests/                    ferramentas de teste
     vendor/imgui-1.93.1/      Dear ImGui e sua licença
@@ -209,8 +264,10 @@ O executável original do jogo não é modificado pelo instalador do painel.
 - A instalação original foi jogada no cliente clássico Windows.
 - Na versão anterior do painel, `%help`, `%heal` e a criação de um item foram
   aceitos pelo servidor e confirmados no chat do RF real.
-- A revisão com Delete e janela persistente foi compilada e instalada;
-  a validação dessa revisão dentro do RF ainda está pendente.
+- A revisão com catálogo completo, Builds e Upgrades compila e foi instalada.
+  O teste DirectX isolado mostrou as recomendações do Striker, as 38 opções
+  de upgrade e a busca sem acento retornando as 14 talics.
+  Essa revisão ainda precisa de confirmação dentro do RF real.
 - O preparo é testado de forma isolada, com pacote oficial e arquivos mínimos
   de cliente fictício. Esse teste não inicia servidor nem jogo e não prova jogabilidade.
 - Em 13/12/2026, o teste isolado passou no Windows PowerShell: recusou cliente

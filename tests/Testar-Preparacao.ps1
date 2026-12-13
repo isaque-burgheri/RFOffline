@@ -4,7 +4,7 @@ $root = Split-Path $PSScriptRoot
 $archive = (Resolve-Path -LiteralPath $PacoteServidor).Path
 $fixture = Join-Path ([IO.Path]::GetTempPath()) ('rf-test-' + [guid]::NewGuid().ToString('N').Substring(0,12))
 New-Item -ItemType Directory -Path $fixture | Out-Null
-foreach ($relative in @('Preparar-RF.ps1','Gerenciar-Painel-GM.ps1','gm-painel\build\d3d9.dll')) {
+foreach ($relative in @('Preparar-RF.ps1','Gerenciar-Painel-GM.ps1','gm-painel\build\d3d9.dll','gm-painel\catalogo\catalogo_completo.tsv')) {
     $target = Join-Path $fixture $relative
     New-Item -ItemType Directory -Path (Split-Path $target) -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $root $relative) -Destination $target
@@ -40,6 +40,8 @@ Assert-True ((Get-FileHash (Join-Path $client 'rflauncher.exe')).Hash -eq
     (Get-FileHash (Join-Path $server 'client\rflauncher.exe')).Hash) 'instala launcher da distribuicao'
 Assert-True ((Get-FileHash (Join-Path $client 'd3d9.dll')).Hash -eq
     (Get-FileHash (Join-Path $fixture 'gm-painel\build\d3d9.dll')).Hash) 'instala painel GM correto'
+Assert-True ((Get-FileHash (Join-Path $client 'gm-catalogo.tsv')).Hash -eq
+    (Get-FileHash (Join-Path $fixture 'gm-painel\catalogo\catalogo_completo.tsv')).Hash) 'instala catalogo completo correto'
 $ini = Join-Path $client 'launcher.ini'
 $iniText = Get-Content -LiteralPath $ini -Raw
 Assert-True ($iniText -match '(?m)^Host=127\.0\.0\.1\r?$' -and

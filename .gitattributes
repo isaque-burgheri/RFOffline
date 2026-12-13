@@ -5,4 +5,7 @@
 *.h text eol=lf
 *.inl text eol=lf
 *.md text eol=lf
+*.tsv text eol=lf whitespace=-blank-at-eol
+gm-painel/catalogo/catalogo_completo.tsv linguist-generated=true
+gm-painel/vendor/** linguist-vendored=true
 *.dll binary

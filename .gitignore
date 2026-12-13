@@ -31,6 +31,12 @@
 /gm-painel/catalogo/*
 !/gm-painel/catalogo/catalogo_itens.h
 !/gm-painel/catalogo/itens_inativos.h
+!/gm-painel/catalogo/catalogo_completo.tsv
+!/gm-painel/catalogo/extrair_base_completa.py
+!/gm-painel/catalogo/base_completa_resumo.json
+!/gm-painel/catalogo/gerar_recomendacoes.py
+!/gm-painel/catalogo/recomendacoes_accretia.h
+!/gm-painel/catalogo/recomendacoes_verificadas.json
 !/gm-painel/build/
 /gm-painel/build/*
 !/gm-painel/build/d3d9.dll

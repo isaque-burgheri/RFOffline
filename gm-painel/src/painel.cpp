@@ -9,11 +9,16 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <fstream>
+#include <sstream>
+#include <cstdlib>
+#include <cwctype>
 #include "imgui.h"
 #include "backends/imgui_impl_win32.h"
 #include "backends/imgui_impl_dx9.h"
 #include "../catalogo/catalogo_itens.h"
 #include "../catalogo/itens_inativos.h"
+#include "../catalogo/recomendacoes_accretia.h"
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
 static HMODULE systemD3D;
@@ -230,7 +235,7 @@ static void Shortcuts() {
     ImGui::SameLine(); if(ImGui::Button("Cora")) confirmation="%hq 1";
     ImGui::SameLine(); if(ImGui::Button("Accretia")) confirmation="%hq 2";
 }
-static void Items() {
+static void LegacyItems() {
     ImGui::SetNextItemWidth(-1); ImGui::InputTextWithHint("##itemsearch","Buscar nome, código, classe ou conjunto...",searchItems,sizeof(searchItems));
     const char* races[]={"Todas as raças","Accretia","Bellato","Cora","Sem raça"};
     ImGui::SetNextItemWidth(180); ImGui::Combo("Raça",&raceFilter,races,5);
@@ -263,6 +268,7 @@ static void Items() {
         if(ImGui::Button("Criar item na mochila",ImVec2(-1,36))) Queue("%* "+std::string(item.code)+" "+std::to_string(quantity));
     } else ImGui::TextWrapped("Selecione um item da lista. Armas e armaduras criadas podem precisar de reparo.");
 }
+#include "catalogo_ui.inl"
 static void Commands() {
     ImGui::SetNextItemWidth(-1); ImGui::InputTextWithHint("##cmdsearch","Buscar comando...",searchCommands,sizeof(searchCommands));
     ImGui::TextWrapped("Lista Old School Ops do seu HTML. Comandos com argumentos abrem o campo para completar antes de enviar.");
@@ -300,6 +306,8 @@ static void Draw() {
         if(ImGui::BeginTabBar("tabs")) {
             if(ImGui::BeginTabItem("Atalhos")) { Shortcuts(); ImGui::EndTabItem(); }
             if(ImGui::BeginTabItem("Itens")) { Items(); ImGui::EndTabItem(); }
+            if(ImGui::BeginTabItem("Upgrades")) { Upgrades(); ImGui::EndTabItem(); }
+            if(ImGui::BeginTabItem("Builds")) { Recommendations(); ImGui::EndTabItem(); }
             if(ImGui::BeginTabItem("Comandos")) { Commands(); ImGui::EndTabItem(); }
             ImGui::EndTabBar();
         }
