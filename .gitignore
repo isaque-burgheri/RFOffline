@@ -19,6 +19,17 @@
 !/Desativar-Painel-GM.cmd
 !/gm-painel/
 !/tests/
+!/docs/
+/docs/*
+!/docs/media/
+/docs/media/*
+!/docs/media/README.md
+!/docs/media/atalhos.png
+!/docs/media/itens.png
+!/docs/media/upgrades.png
+!/docs/media/builds.png
+!/docs/media/monstros.png
+!/docs/media/painel-gm.gif
 /tests/*
 !/tests/Testar-Preparacao.ps1
 /gm-painel/*

@@ -24,7 +24,7 @@ $files = @('.gitignore','.gitattributes','README.md','Preparar-RF.ps1','Preparar
     'gm-painel\catalogo\bellato_cora_verificados.json','gm-painel\catalogo\gerar_monstros.py',
     'gm-painel\catalogo\monstros_gm.h','gm-painel\catalogo\monstros_verificados.json',
     'tests\Testar-Preparacao.ps1')
-foreach ($folder in @('gm-painel\src','gm-painel\vendor\imgui-1.93.1')) {
+foreach ($folder in @('gm-painel\src','gm-painel\vendor\imgui-1.93.1','docs\media')) {
     $files += Get-ChildItem -LiteralPath (Join-Path $root $folder) -File -Recurse |
         ForEach-Object { $_.FullName.Substring($root.Length+1) }
 }

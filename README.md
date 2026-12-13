@@ -8,6 +8,29 @@ O repositório guarda os scripts de preparação/inicialização, o código do m
 uma DLL pronta para uso. O cliente do jogo e o pacote do emulador são externos.
 **O RF Online e o GoMMO pertencem aos respectivos autores.**
 
+<p align="center">
+  <strong>SEU SERVIDOR LOCAL · SEU ARSENAL GM</strong><br>
+  Windows · DirectX 9 · 57.006 itens catalogados · Accretia / Bellato / Cora
+</p>
+
+![Prévia animada das abas do Painel GM](docs/media/painel-gm.gif)
+
+<p align="center">
+  <strong>Delete</strong> abre o painel · Busca com ícones · Builds por classe · Upgrades · Monstros
+</p>
+
+### Por dentro do painel
+
+| Catálogo de itens | Equipamentos por classe |
+| :---: | :---: |
+| [![Busca e ícones dos itens](docs/media/itens.png)](docs/media/itens.png) | [![Build Striker com peças de armadura](docs/media/builds.png)](docs/media/builds.png) |
+| **Upgrades e pacotes** | **Monstros e testes de combate** |
+| [![Categoria de upgrades](docs/media/upgrades.png)](docs/media/upgrades.png) | [![Catálogo de monstros](docs/media/monstros.png)](docs/media/monstros.png) |
+
+Clique nas imagens para ampliar. A animação percorre cinco abas do painel real,
+renderizado em um teste isolado DirectX 9, sem abrir o RF ou enviar comandos.
+As imagens mostram a interface e os ícones locais; não são uma gravação de gameplay.
+
 ## O que está incluído
 
 - Inicialização do servidor, portal local e launcher pelo mesmo atalho.
