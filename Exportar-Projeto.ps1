@@ -13,6 +13,8 @@ $files = @('.gitignore','.gitattributes','README.md','Preparar-RF.ps1','Preparar
     'gm-painel\catalogo\catalogo_completo.tsv','gm-painel\catalogo\extrair_base_completa.py',
     'gm-painel\catalogo\base_completa_resumo.json','gm-painel\catalogo\gerar_recomendacoes.py',
     'gm-painel\catalogo\recomendacoes_accretia.h','gm-painel\catalogo\recomendacoes_verificadas.json',
+    'gm-painel\catalogo\gerar_equipamentos_striker.py','gm-painel\catalogo\equipamentos_striker.h',
+    'gm-painel\catalogo\equipamentos_striker_verificados.json',
     'tests\Testar-Preparacao.ps1')
 foreach ($folder in @('gm-painel\src','gm-painel\vendor\imgui-1.93.1')) {
     $files += Get-ChildItem -LiteralPath (Join-Path $root $folder) -File -Recurse |

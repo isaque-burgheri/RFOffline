@@ -146,6 +146,39 @@ de gemas encontrados. O botão de upgrade garantido envia `%godhand` e alterna o
 
 ### Builds de Accretia
 
+Dentro de Builds, selecione **Accretia → Striker → Equipamentos** para testar
+armaduras, armas e acessórios de combate. A subaba **Joias** preserva as
+combinações anteriores. Equipamentos das outras classes aparecem como “em breve”.
+
+O painel inclui **36 entradas verificadas** para Striker:
+
+- Quatro armaduras Launcher completas, com cinco peças cada: Ancient/Didalos
+  Tactical 50, Archon/Empire Executor 50, Intense B 55 e Strength Intense C 55.
+- Cerberus High 45, Cerberus selado 50, Leon C 55 e Intense Dark Flame 55.
+- Seis Siege Kits de nível 50/55, separados entre Launcher e Flame.
+- Quatro munições, com quantidade ajustável, e duas opções de capa/jetpack.
+
+Os botões geram peças individuais na mochila. Não equipam, não substituem
+equipamentos existentes e não aplicam +7. Nomes e códigos da tabela enviada
+foram corrigidos pela base instalada: `iwlub55` é Intense Dark Flame Launcher,
+não Cerberus; o Cerberus ativo High é `iwlud04`, nível 45. O kit `sklu005` é
+nível 55, e o jetpack Accretia 50 é `ikaa006`; `ikbb006` pertence a Bellato.
+Palmas/Archon 55 com os nomes/códigos fornecidos não foram confirmados como tais.
+Não se promete que uma opção seja superior às outras nem se calculam bônus de set.
+
+Cada item mostra seu nível e código; passe o mouse no nome para ver a descrição
+local e observações. Foguetes IK atendem o Cerberus I e o Leon C K; o lança-chamas
+Intense usa combustível J. Use a aba Upgrades para materiais e `%godhand`.
+
+Para reconferir e gerar o cabeçalho dos equipamentos, sem acessar personagens:
+
+```powershell
+python .\gm-painel\catalogo\gerar_equipamentos_striker.py
+.\gm-painel\build.ps1
+```
+
+#### Joias
+
 Selecione a classe e a combinação. Cada classe abre uma sugestão inicial, e
 você pode comparar as sete opções. Os botões geram dois amuletos ou dois anéis,
 separadamente; não equipam nem substituem seus itens atuais.

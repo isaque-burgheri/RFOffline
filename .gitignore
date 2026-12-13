@@ -37,6 +37,9 @@
 !/gm-painel/catalogo/gerar_recomendacoes.py
 !/gm-painel/catalogo/recomendacoes_accretia.h
 !/gm-painel/catalogo/recomendacoes_verificadas.json
+!/gm-painel/catalogo/gerar_equipamentos_striker.py
+!/gm-painel/catalogo/equipamentos_striker.h
+!/gm-painel/catalogo/equipamentos_striker_verificados.json
 !/gm-painel/build/
 /gm-painel/build/*
 !/gm-painel/build/d3d9.dll

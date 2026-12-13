@@ -143,6 +143,60 @@ static void AccessoryButton(int index,const char* part) {
     if(ImGui::Button((std::string("Gerar 2 ")+part).c_str(),ImVec2(-1,32))) Queue("%* "+std::string(item.code)+" 2");
     ImGui::PopID();
 }
+static void StrikerGearList(int group,int armorSet=-1) {
+    static int ammoQuantity=99;
+    ImGui::PushID(group);
+    if(group==3) {
+        ImGui::SetNextItemWidth(120); ImGui::InputInt("Quantidade de munição",&ammoQuantity);
+        ammoQuantity=std::clamp(ammoQuantity,1,99);
+    }
+    if(ImGui::BeginTable("gear",3,ImGuiTableFlags_RowBg|ImGuiTableFlags_BordersInnerH|ImGuiTableFlags_SizingStretchProp)) {
+        ImGui::TableSetupColumn("Equipamento",ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("Código / nível",ImGuiTableColumnFlags_WidthFixed,120);
+        ImGui::TableSetupColumn("Obter",ImGuiTableColumnFlags_WidthFixed,100);
+        ImGui::TableHeadersRow();
+        for(int i=0;i<rf_striker::kGearCount;i++) {
+            const auto& item=rf_striker::kGear[i];
+            if(item.group!=group || (group==0 && item.armorSet!=armorSet)) continue;
+            ImGui::PushID(i); ImGui::TableNextRow(); ImGui::TableNextColumn();
+            ImGui::TextWrapped("%s",item.label);
+            if(ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s\n%s",item.name,item.english,item.note);
+            ImGui::TableNextColumn(); ImGui::Text("%s\nNível %d",item.code,item.level);
+            ImGui::TableNextColumn();
+            int amount=group==3?ammoQuantity:item.quantity;
+            if(ImGui::Button(("Gerar "+std::to_string(amount)).c_str(),ImVec2(-1,32)))
+                Queue("%* "+std::string(item.code)+" "+std::to_string(amount));
+            ImGui::PopID();
+        }
+        ImGui::EndTable();
+    }
+    ImGui::PopID();
+}
+static void StrikerEquipment() {
+    static int armorSet=0;
+    ImGui::TextWrapped("Striker / Accretia — equipamentos para testes. Cada botão cria uma peça; não equipa nem substitui seus itens.");
+    ImGui::TextWrapped("Códigos e níveis conferidos na base local. Bônus de conjunto e desempenho não calculados. Passe o mouse nos nomes para ver os detalhes.");
+    if(ImGui::CollapsingHeader("Armaduras Launcher",ImGuiTreeNodeFlags_DefaultOpen)) {
+        ImGui::SetNextItemWidth(-1);
+        ImGui::Combo("##armorSet",&armorSet,rf_striker::kArmorSets,rf_striker::kArmorSetCount);
+        ImGui::TextWrapped("Ancient Launcher aparece como Didalos Tactical nesta base. Archon confirmado: nível 50; Strength Intense 55 é tipo C.");
+        StrikerGearList(0,armorSet);
+    }
+    if(ImGui::CollapsingHeader("Armas: Cerberus, Leon e lança-chamas")) {
+        ImGui::TextWrapped("Cerberus High: nível 45; selado: 50. Leon C: 55, foguetes IK. Intense Dark Flame: 55, combustível J. Não são a mesma arma.");
+        StrikerGearList(1);
+    }
+    if(ImGui::CollapsingHeader("Siege Kits: Launcher / Flame, níveis 50 e 55")) {
+        ImGui::TextWrapped("Escolha o kit correspondente à arma. Confira o requisito do item antes de usar.");
+        StrikerGearList(2);
+    }
+    if(ImGui::CollapsingHeader("Munição: foguetes e combustível")) {
+        ImGui::TextWrapped("Foguetes IK: Cerberus e Leon C. Combustível J: Intense Dark Flame Launcher.");
+        StrikerGearList(3);
+    }
+    if(ImGui::CollapsingHeader("Jetpack e capa de GM")) StrikerGearList(4);
+    ImGui::TextWrapped("Para talics, gemas, aprimorador e modo GM de upgrade, use a aba Upgrades. Gerar a arma não aplica +7 automaticamente.");
+}
 static void Recommendations() {
     static int race=0, characterClass=0, build=0;
     const char* races[]={"Accretia","Bellato — em breve","Cora — em breve"};
@@ -155,6 +209,13 @@ static void Recommendations() {
         ImGui::EndCombo();
     }
     ImGui::TextWrapped("Foco: %s. Escolha manual para consulta; não altera sua classe.",rf_builds::kClasses[characterClass].role);
+    if(!ImGui::BeginTabBar("recommendationSections")) return;
+    if(ImGui::BeginTabItem("Equipamentos")) {
+        if(characterClass==0) StrikerEquipment();
+        else ImGui::TextWrapped("Equipamentos desta classe em breve. Por enquanto, somente Striker.");
+        ImGui::EndTabItem();
+    }
+    if(ImGui::BeginTabItem("Joias")) {
     if(ImGui::BeginCombo("Combinação",rf_builds::kBuilds[build].title)) {
         for(int i=0;i<rf_builds::kBuildCount;i++) if(ImGui::Selectable(rf_builds::kBuilds[i].title,i==build)) build=i;
         ImGui::EndCombo();
@@ -171,4 +232,7 @@ static void Recommendations() {
     if(ImGui::CollapsingHeader("Brothers: alternativas de anéis")) {
         AccessoryButton(10,"anéis Dagnu"); AccessoryButton(11,"anéis Dagan");
     }
+    ImGui::EndTabItem();
+    }
+    ImGui::EndTabBar();
 }
